@@ -30,6 +30,8 @@ const navLinks = [
       { label: '🇺🇸 United States', path: '/destinations/usa' },
       { label: '🇳🇿 New Zealand', path: '/destinations/new-zealand' },
       { label: '🇲🇹 Malta', path: '/destinations/malta' },
+      { label: '🇰🇷 South Korea', path: '/destinations/south-korea' },
+      { label: '🇲🇾 Malaysia', path: '/destinations/malaysia' },
     ]
   },
   { label: 'Universities', path: '/universities' },

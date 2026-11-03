@@ -86,6 +86,28 @@ const destinations = [
     color: 'from-copper-700 to-copper-900',
     highlight: 'EU work rights post-study',
   },
+  {
+    id: 'south-korea',
+    name: 'South Korea',
+    flag: '🇰🇷',
+    image: 'https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=600&q=80',
+    tag: 'Scholarship Hub',
+    tagColor: 'bg-copper-500',
+    avgCost: 'KRW 4M-14M/yr',
+    color: 'from-copper-700 to-copper-900',
+    highlight: 'GKS full scholarship + D-10 job-seeker visa',
+  },
+  {
+    id: 'malaysia',
+    name: 'Malaysia',
+    flag: '🇲🇾',
+    image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80',
+    tag: 'Best Budget',
+    tagColor: 'bg-copper-500',
+    avgCost: 'MYR 15K-60K/yr',
+    color: 'from-copper-700 to-copper-900',
+    highlight: '2+1 transfer to Australia & UK',
+  },
 ]
 
 export default function StudyDestinations() {
@@ -103,7 +125,7 @@ export default function StudyDestinations() {
             Explore <span className="gradient-text-gold">Top Countries</span>
           </h2> */}
           <p className="section-subtitle">
-            Choose from 6 world-class destinations and find the perfect country that matches your career goals and lifestyle.
+            Choose from 8 world-class destinations and find the perfect country that matches your career goals and lifestyle.
           </p>
         </AnimatedSection>
 
@@ -155,12 +177,12 @@ export default function StudyDestinations() {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <div className="grid grid-cols-3 gap-2 mt-3 mb-3">
+                      <div className={`grid ${dest.students ? 'grid-cols-3' : 'grid-cols-1'} gap-2 mt-3 mb-3`}>
                         {[
                           { icon: FiUsers, text: dest.students },
                           { icon: FiBookOpen, text: dest.courses },
                           { icon: FiDollarSign, text: 'Scholarships' },
-                        ].map(({ icon: Icon, text }) => (
+                        ].filter(({ text }) => text).map(({ icon: Icon, text }) => (
                           <div key={text} className={`flex flex-col items-center gap-1 rounded-lg p-2 ${isDark ? 'bg-copper-900/45' : 'bg-copper-600/30'}`}>
                             <Icon className={`w-3.5 h-3.5 ${isDark ? 'text-copper-200' : 'text-black'}`} />
                             <span className={`text-xs text-center leading-tight ${isDark ? 'text-white/80' : 'text-black'}`}>{text}</span>

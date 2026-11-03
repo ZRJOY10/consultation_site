@@ -158,6 +158,16 @@ export const globalUniversitiesForPage = [
   { name: 'University of Auckland', country: 'New Zealand', flag: '🇳🇿', rank: 68, type: 'Research Intensive', courses: 190, tuition: 'NZD 30K-40K', founded: 1883, link: 'https://www.auckland.ac.nz' },
   { name: 'Victoria University of Wellington', country: 'New Zealand', flag: '🇳🇿', rank: 236, type: 'Comprehensive', courses: 160, tuition: 'NZD 26K-35K', founded: 1895, link: 'https://www.wgtn.ac.nz' },
   { name: 'University of Malta', country: 'Malta', flag: '🇲🇹', rank: 801, type: 'Comprehensive', courses: 120, tuition: 'EUR 8K-15K', founded: 1592, link: 'https://www.um.edu.mt' },
+  { name: 'Seoul National University', country: 'South Korea', flag: '🇰🇷', rank: 31, type: 'Research Intensive', courses: 220, tuition: 'KRW 6M-10M', founded: 1946, link: 'https://en.snu.ac.kr' },
+  { name: 'KAIST', country: 'South Korea', flag: '🇰🇷', rank: 53, type: 'STEM Focused', courses: 90, tuition: 'KRW 16M-20M', founded: 1971, link: 'https://www.kaist.ac.kr/en/' },
+  { name: 'Yonsei University', country: 'South Korea', flag: '🇰🇷', rank: 50, type: 'Research Intensive', courses: 250, tuition: 'KRW 9M-14M', founded: 1885, link: 'https://www.yonsei.ac.kr/en_sc/' },
+  { name: 'Korea University', country: 'South Korea', flag: '🇰🇷', rank: 61, type: 'Research Intensive', courses: 240, tuition: 'KRW 9M-14M', founded: 1905, link: 'https://www.korea.edu' },
+  { name: 'Sungkyunkwan University', country: 'South Korea', flag: '🇰🇷', rank: 123, type: 'Research Intensive', courses: 200, tuition: 'KRW 9M-13M', founded: 1398, link: 'https://www.skku.edu/eng/' },
+  { name: 'Universiti Malaya', country: 'Malaysia', flag: '🇲🇾', rank: 60, type: 'Research Intensive', courses: 180, tuition: 'MYR 20K-40K', founded: 1905, link: 'https://www.um.edu.my' },
+  { name: "Taylor's University", country: 'Malaysia', flag: '🇲🇾', rank: 251, type: 'Private', courses: 120, tuition: 'MYR 35K-55K', founded: 1969, link: 'https://university.taylors.edu.my' },
+  { name: 'Monash University Malaysia', country: 'Malaysia', flag: '🇲🇾', rank: 37, type: 'Branch Campus', courses: 70, tuition: 'MYR 45K-60K', founded: 1998, link: 'https://www.monash.edu.my' },
+  { name: 'Asia Pacific University (APU)', country: 'Malaysia', flag: '🇲🇾', rank: null, type: 'Private', courses: 90, tuition: 'MYR 25K-35K', founded: 1993, link: 'https://www.apu.edu.my' },
+  { name: 'Sunway University', country: 'Malaysia', flag: '🇲🇾', rank: 410, type: 'Private', courses: 100, tuition: 'MYR 30K-50K', founded: 2004, link: 'https://sunwayuniversity.edu.my' },
 ]
 
 
@@ -211,9 +221,112 @@ export const newZealandPrFriendlyFields = [
 ]
  
 
+// South Korea — tuition in KRW per year (international undergraduate, indicative)
+export const southKoreaCostTierUniversities = {
+  lower: [
+    { name: 'Pusan National University', tuition: '₩4.5M – ₩6M' },
+    { name: 'Kyungpook National University', tuition: '₩4.5M – ₩6M' },
+    { name: 'Chonnam National University', tuition: '₩4M – ₩5.5M' },
+    { name: 'Chungnam National University', tuition: '₩4M – ₩5.5M' },
+    { name: 'Chungbuk National University', tuition: '₩4M – ₩5.5M' },
+  ],
+  middle: [
+    { name: 'Seoul National University', tuition: '₩6M – ₩10M' },
+    { name: 'Keimyung University', tuition: '₩7M – ₩9.5M' },
+    { name: 'Inha University', tuition: '₩7.5M – ₩10M' },
+    { name: 'Ajou University', tuition: '₩7.5M – ₩10M' },
+    { name: 'Sejong University', tuition: '₩7.5M – ₩10M' },
+    { name: 'Konkuk University', tuition: '₩8M – ₩10M' },
+    { name: 'Dongguk University', tuition: '₩8M – ₩10M' },
+  ],
+  higher: [
+    { name: 'Kyung Hee University', tuition: '₩8.5M – ₩12M' },
+    { name: 'Hanyang University', tuition: '₩9M – ₩12.5M' },
+    { name: 'Sungkyunkwan University', tuition: '₩9M – ₩13M' },
+    { name: 'Yonsei University', tuition: '₩9M – ₩14M' },
+    { name: 'Korea University', tuition: '₩9M – ₩14M' },
+    { name: 'KAIST', tuition: '₩16M – ₩20M (scholarships common)' },
+    { name: 'POSTECH', tuition: '₩16M – ₩20M (scholarships common)' },
+  ],
+}
+
+export const southKoreaUniversitiesDetailed = [
+  { name: 'Chonnam National University', tuition: 'KRW 4M – 5.5M', scholarship: '30–100% (TOPIK / GPA based)', net: 'KRW 0 – 3.9M', link: 'https://global.jnu.ac.kr' },
+  { name: 'Chungnam National University', tuition: 'KRW 4M – 5.5M', scholarship: '30–100% (TOPIK / GPA based)', net: 'KRW 0 – 3.9M', link: 'https://plus.cnu.ac.kr/html/en/' },
+  { name: 'Pusan National University', tuition: 'KRW 4.5M – 6M', scholarship: '30–100% (TOPIK / GPA based)', net: 'KRW 0 – 4.2M', link: 'https://www.pusan.ac.kr/eng/' },
+  { name: 'Kyungpook National University', tuition: 'KRW 4.5M – 6M', scholarship: '30–100% (TOPIK / GPA based)', net: 'KRW 0 – 4.2M', link: 'https://en.knu.ac.kr' },
+  { name: 'Seoul National University', tuition: 'KRW 6M – 10M', scholarship: 'GKS / SNU Global Scholarship', net: 'KRW 0 – 10M', link: 'https://en.snu.ac.kr' },
+  { name: 'Keimyung University', tuition: 'KRW 7M – 9.5M', scholarship: '30–70% Admission Scholarship', net: 'KRW 2.5M – 6.5M', link: 'https://www.kmu.ac.kr/english/' },
+  { name: 'Inha University', tuition: 'KRW 7.5M – 10M', scholarship: '30–100% Freshman Scholarship', net: 'KRW 0 – 7M', link: 'https://eng.inha.ac.kr' },
+  { name: 'Ajou University', tuition: 'KRW 7.5M – 10M', scholarship: '30–100% Freshman Scholarship', net: 'KRW 0 – 7M', link: 'https://www.ajou.ac.kr/en/' },
+  { name: 'Sejong University', tuition: 'KRW 7.5M – 10M', scholarship: '30–100% (TOPIK based)', net: 'KRW 0 – 7M', link: 'https://en.sejong.ac.kr' },
+  { name: 'Konkuk University', tuition: 'KRW 8M – 10M', scholarship: '30–50% Admission Scholarship', net: 'KRW 4M – 7M', link: 'https://www.konkuk.ac.kr/eng/' },
+  { name: 'Dongguk University', tuition: 'KRW 8M – 10M', scholarship: '30–100% Admission Scholarship', net: 'KRW 0 – 7M', link: 'https://www.dongguk.edu/eng/' },
+  { name: 'Kyung Hee University', tuition: 'KRW 8.5M – 12M', scholarship: '30–50% Admission Scholarship', net: 'KRW 4.5M – 8.5M', link: 'https://www.khu.ac.kr/eng/' },
+  { name: 'Hanyang University', tuition: 'KRW 9M – 12.5M', scholarship: '30–100% Admission Scholarship', net: 'KRW 0 – 9M', link: 'https://www.hanyang.ac.kr/web/eng' },
+  { name: 'Sungkyunkwan University', tuition: 'KRW 9M – 13M', scholarship: '30–100% Admission Scholarship', net: 'KRW 0 – 9M', link: 'https://www.skku.edu/eng/' },
+  { name: 'Yonsei University', tuition: 'KRW 9M – 14M', scholarship: 'Merit-based, up to 100%', net: 'KRW 0 – 14M', link: 'https://www.yonsei.ac.kr/en_sc/' },
+  { name: 'Korea University', tuition: 'KRW 9M – 14M', scholarship: 'Merit-based, up to 100%', net: 'KRW 0 – 14M', link: 'https://www.korea.edu' },
+  { name: 'KAIST', tuition: 'KRW 16M – 20M', scholarship: 'Full tuition for most admitted internationals', net: 'KRW 0 – 4M', link: 'https://www.kaist.ac.kr/en/' },
+  { name: 'POSTECH', tuition: 'KRW 16M – 20M', scholarship: 'Full tuition + stipend (most programs)', net: 'KRW 0', link: 'https://www.postech.ac.kr/eng/' },
+]
+
+// Malaysia — tuition in MYR per year (international undergraduate, indicative)
+export const malaysiaCostTierUniversities = {
+  lower: [
+    { name: 'Universiti Putra Malaysia', tuition: 'RM 15,000 – 25,000' },
+    { name: 'Universiti Kebangsaan Malaysia', tuition: 'RM 15,000 – 25,000' },
+    { name: 'Universiti Sains Malaysia', tuition: 'RM 15,000 – 25,000' },
+    { name: 'Universiti Teknologi Malaysia', tuition: 'RM 16,000 – 26,000' },
+    { name: 'Management & Science University', tuition: 'RM 18,000 – 25,000' },
+  ],
+  middle: [
+    { name: 'Universiti Malaya', tuition: 'RM 20,000 – 40,000' },
+    { name: 'Asia Pacific University (APU)', tuition: 'RM 25,000 – 35,000' },
+    { name: 'Multimedia University', tuition: 'RM 25,000 – 35,000' },
+    { name: 'UCSI University', tuition: 'RM 28,000 – 40,000' },
+    { name: 'INTI International University', tuition: 'RM 25,000 – 38,000' },
+    { name: 'SEGi University', tuition: 'RM 22,000 – 35,000' },
+    { name: 'Universiti Teknologi PETRONAS', tuition: 'RM 30,000 – 40,000' },
+  ],
+  higher: [
+    { name: 'Sunway University', tuition: 'RM 30,000 – 50,000' },
+    { name: "Taylor's University", tuition: 'RM 35,000 – 55,000' },
+    { name: 'Xiamen University Malaysia', tuition: 'RM 30,000 – 45,000' },
+    { name: 'Heriot-Watt University Malaysia', tuition: 'RM 40,000 – 55,000' },
+    { name: 'Curtin University Malaysia', tuition: 'RM 35,000 – 50,000' },
+    { name: 'University of Nottingham Malaysia', tuition: 'RM 45,000 – 60,000' },
+    { name: 'Monash University Malaysia', tuition: 'RM 45,000 – 60,000' },
+  ],
+}
+
+export const malaysiaUniversitiesDetailed = [
+  { name: 'Universiti Putra Malaysia', tuition: 'MYR 15,000 – 25,000', scholarship: 'Limited (postgrad research grants)', net: 'MYR 15,000 – 25,000', link: 'https://www.upm.edu.my' },
+  { name: 'Universiti Kebangsaan Malaysia', tuition: 'MYR 15,000 – 25,000', scholarship: 'Limited (postgrad research grants)', net: 'MYR 15,000 – 25,000', link: 'https://www.ukm.my' },
+  { name: 'Universiti Sains Malaysia', tuition: 'MYR 15,000 – 25,000', scholarship: 'Limited (postgrad research grants)', net: 'MYR 15,000 – 25,000', link: 'https://www.usm.my' },
+  { name: 'Universiti Teknologi Malaysia', tuition: 'MYR 16,000 – 26,000', scholarship: 'International merit awards', net: 'MYR 14,000 – 24,000', link: 'https://www.utm.my' },
+  { name: 'Management & Science University', tuition: 'MYR 18,000 – 25,000', scholarship: '10–30% Merit Scholarship', net: 'MYR 13,000 – 22,000', link: 'https://www.msu.edu.my' },
+  { name: 'Universiti Malaya', tuition: 'MYR 20,000 – 40,000', scholarship: 'Limited merit awards', net: 'MYR 20,000 – 38,000', link: 'https://www.um.edu.my' },
+  { name: 'SEGi University', tuition: 'MYR 22,000 – 35,000', scholarship: '20–50% Merit Scholarship', net: 'MYR 13,000 – 28,000', link: 'https://www.segi.edu.my' },
+  { name: 'Asia Pacific University (APU)', tuition: 'MYR 25,000 – 35,000', scholarship: '10–30% Merit Scholarship', net: 'MYR 19,000 – 31,000', link: 'https://www.apu.edu.my' },
+  { name: 'Multimedia University', tuition: 'MYR 25,000 – 35,000', scholarship: '10–50% Merit Scholarship', net: 'MYR 15,000 – 31,000', link: 'https://www.mmu.edu.my' },
+  { name: 'INTI International University', tuition: 'MYR 25,000 – 38,000', scholarship: '20–50% Merit Scholarship', net: 'MYR 15,000 – 30,000', link: 'https://newinti.edu.my' },
+  { name: 'UCSI University', tuition: 'MYR 28,000 – 40,000', scholarship: 'Up to 100% Merit Scholarship', net: 'MYR 0 – 35,000', link: 'https://www.ucsiuniversity.edu.my' },
+  { name: 'Universiti Teknologi PETRONAS', tuition: 'MYR 30,000 – 40,000', scholarship: 'Merit awards (engineering focus)', net: 'MYR 25,000 – 38,000', link: 'https://www.utp.edu.my' },
+  { name: 'Xiamen University Malaysia', tuition: 'MYR 30,000 – 45,000', scholarship: '20–50% Merit Scholarship', net: 'MYR 18,000 – 36,000', link: 'https://www.xmu.edu.my' },
+  { name: 'Sunway University', tuition: 'MYR 30,000 – 50,000', scholarship: 'Up to 100% Merit Scholarship', net: 'MYR 0 – 45,000', link: 'https://sunwayuniversity.edu.my' },
+  { name: "Taylor's University", tuition: 'MYR 35,000 – 55,000', scholarship: 'Up to 100% Merit Scholarship', net: 'MYR 0 – 50,000', link: 'https://university.taylors.edu.my' },
+  { name: 'Curtin University Malaysia', tuition: 'MYR 35,000 – 50,000', scholarship: '10–25% Merit Scholarship', net: 'MYR 28,000 – 45,000', link: 'https://www.curtin.edu.my' },
+  { name: 'Heriot-Watt University Malaysia', tuition: 'MYR 40,000 – 55,000', scholarship: '10–30% Merit Scholarship', net: 'MYR 30,000 – 50,000', link: 'https://www.hw.ac.uk/malaysia' },
+  { name: 'University of Nottingham Malaysia', tuition: 'MYR 45,000 – 60,000', scholarship: '25–100% Merit Scholarship', net: 'MYR 0 – 45,000', link: 'https://www.nottingham.edu.my' },
+  { name: 'Monash University Malaysia', tuition: 'MYR 45,000 – 60,000', scholarship: '25–100% Merit Scholarship', net: 'MYR 0 – 45,000', link: 'https://www.monash.edu.my' },
+]
+
 export const universityLinkMap = {
   // ...Object.fromEntries(australiaUniversitiesDetailed.map((u) => [u.name, u.link])),
   ...Object.fromEntries(newZealandUniversitiesDetailed.map((u) => [u.name, u.link])),
+  ...Object.fromEntries(southKoreaUniversitiesDetailed.map((u) => [u.name, u.link])),
+  ...Object.fromEntries(malaysiaUniversitiesDetailed.map((u) => [u.name, u.link])),
   ...Object.fromEntries(australiaUniversitiesDetailed.map((university) => [university.name, university.link])),
   'UNSW Sydney': 'https://www.unsw.edu.au',
   'University of Technology Sydney': 'https://www.uts.edu.au',

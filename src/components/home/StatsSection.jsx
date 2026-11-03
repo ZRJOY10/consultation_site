@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { useTheme } from '../../context/ThemeContext'
 
 const stats = [
-  { value: 15000, suffix: '+', label: 'Students Placed', description: 'Across 6 countries worldwide' },
+  { value: 15000, suffix: '+', label: 'Students Placed', description: 'Across 8 countries worldwide' },
   { value: 98, suffix: '%', label: 'Visa Success Rate', description: 'Industry-leading approval rate' },
   { value: 200, suffix: '+', label: 'Partner Universities', description: 'World-ranked institutions' },
   { value: 5, suffix: 'M+', label: 'Scholarships Won', prefix: '$', description: 'Total value for our students' },

@@ -16,7 +16,7 @@ const features = [
   {
     icon: FiGlobe,
     title: 'Global Universities',
-    description: 'Partnerships with top-ranked universities across Australia, Canada, UK, USA, NZ and Malta.',
+    description: 'Partnerships with top-ranked universities across Australia, Canada, UK, USA, NZ, Malta, South Korea and Malaysia.',
     color: 'from-copper-600 to-copper-400',
     glow: 'purple',
     stat: '200+',

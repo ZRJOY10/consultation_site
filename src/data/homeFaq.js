@@ -7,7 +7,7 @@ export const homeFaqItems = [
   {
     question: 'Which countries do you support for international students?',
     answer:
-      'We support major destinations including Australia, Canada, the United Kingdom, the United States, New Zealand, and Malta.',
+      'We support major destinations including Australia, Canada, the United Kingdom, the United States, New Zealand, Malta, South Korea, and Malaysia.',
   },
   {
     question: 'Can you help with both university admission and student visa?',

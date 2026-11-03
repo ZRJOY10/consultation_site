@@ -21,7 +21,7 @@ const staticRoutes = [
   '/cookie-policy',
 ]
 
-const destinationCountries = ['australia', 'canada', 'uk', 'usa', 'new-zealand', 'malta']
+const destinationCountries = ['australia', 'canada', 'uk', 'usa', 'new-zealand', 'malta', 'south-korea', 'malaysia']
 const destinationRoutes = destinationCountries.map((country) => `/destinations/${country}`)
 
 const courseRoutes = Object.entries(courseGuides).flatMap(([country, courses]) =>

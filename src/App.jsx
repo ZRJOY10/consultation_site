@@ -10,6 +10,7 @@ import Home from './pages/Home'
 import { getCourseGuide } from './data/courseGuides'
 import { homeFaqItems } from './data/homeFaq'
 import { ieltsFaq } from './data/ieltsProgram'
+import { destinationNames, destinationSeo } from './data/destinationSeo'
 
 const About = lazy(() => import('./pages/About'))
 const Services = lazy(() => import('./pages/Services'))
@@ -252,21 +253,24 @@ function RouteSeo() {
 
   const destinationMatch = matchPath('/destinations/:country', pathname)
   if (destinationMatch) {
-    const countryName = capitalizeSlug(destinationMatch.params.country || '')
     const countrySlug = destinationMatch.params.country || ''
+    const countryName = destinationNames[countrySlug] || capitalizeSlug(countrySlug)
+    const seo = destinationSeo[countrySlug]
     const destinationTrail = [
       { name: 'Home', path: '/' },
       { name: 'Destinations', path: '/destinations' },
       { name: countryName, path: `/destinations/${countrySlug}` },
     ]
+    const destinationSchemas = [buildBreadcrumbSchema(pathname, destinationTrail)]
+    if (seo?.faqs) destinationSchemas.push(faqSchemaFromItems(seo.faqs))
 
     return (
       <SeoMeta
-        title={`Study in ${countryName} | University, Cost & Visa`}
-        description={`Plan your study in ${countryName} with tuition costs, intakes, visa requirements, and top course options for international students.`}
+        title={seo?.title || `Study in ${countryName} | University, Cost & Visa`}
+        description={seo?.description || `Plan your study in ${countryName} with tuition costs, intakes, visa requirements, and top course options for international students.`}
         canonicalPath={pathname}
-        keywords={`study in ${countryName}, international student ${countryName}, ${countryName} university admission, ${countryName} student visa`}
-        structuredData={[buildBreadcrumbSchema(pathname, destinationTrail)]}
+        keywords={seo?.keywords || `study in ${countryName}, international student ${countryName}, ${countryName} university admission, ${countryName} student visa`}
+        structuredData={destinationSchemas}
       />
     )
   }
@@ -293,8 +297,8 @@ function RouteSeo() {
     '/destinations': {
       title: 'Top Study Destinations | Global Talent Education',
       description:
-        'Compare top study destinations by tuition, visa options, intakes, and universities for international students.',
-      keywords: 'study destinations for international students, study in Australia Canada UK USA',
+        'Compare top study destinations including Australia, Canada, UK, USA, New Zealand, Malta, South Korea and Malaysia by tuition, visa options, intakes, and universities.',
+      keywords: 'study destinations for international students, study in Australia Canada UK USA, study in South Korea, study in Malaysia, study in New Zealand, study abroad from Bangladesh',
     },
     '/universities': {
       title: 'Partner Universities | Global Talent Education',

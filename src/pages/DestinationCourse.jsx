@@ -110,7 +110,7 @@ export default function DestinationCourse() {
                 <thead>
                   <tr className="text-left text-white/60 border-b border-white/10">
                     <th className="py-3 pr-4">University</th>
-                    <th className="py-3 pr-4">Approx Tuition (AUD/year)</th>
+                    <th className="py-3 pr-4">Approx Tuition ({guide.tuitionCurrency || 'AUD'}/year)</th>
                     <th className="py-3 pr-4">Location</th>
                     <th className="py-3 text-right">Link</th>
                   </tr>
@@ -191,7 +191,7 @@ export default function DestinationCourse() {
             </div>
 
             <div className="glass-card p-6 md:p-8 rounded-3xl">
-              <h2 className="text-2xl font-bold text-white mb-5">English & Clinical Training</h2>
+              <h2 className="text-2xl font-bold text-white mb-5">{guide.englishHeading || 'English & Clinical Training'}</h2>
               <ul className="space-y-3 text-white/70">
                 {guide.englishAndClinical?.map((item) => (
                   <li key={item} className="flex items-start gap-3"><FiCheckCircle className="w-4 h-4 text-copper-400 mt-1" />{item}</li>

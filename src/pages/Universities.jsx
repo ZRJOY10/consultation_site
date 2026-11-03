@@ -8,7 +8,7 @@ import { australiaUniversitiesForPage, globalUniversitiesForPage } from '../data
 
 const universities = [...australiaUniversitiesForPage, ...globalUniversitiesForPage]
 
-const countries = ['All', 'Australia', 'Canada', 'United Kingdom', 'USA', 'New Zealand', 'Malta']
+const countries = ['All', 'Australia', 'Canada', 'United Kingdom', 'USA', 'New Zealand', 'Malta', 'South Korea', 'Malaysia']
 
 export default function Universities() {
   const [search, setSearch] = useState('')

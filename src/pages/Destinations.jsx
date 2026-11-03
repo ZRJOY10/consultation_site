@@ -4,8 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiArrowRight, FiMapPin, FiUsers, FiBriefcase, FiBook, FiDollarSign, FiCheckCircle, FiTrendingUp } from 'react-icons/fi'
 import AnimatedSection from '../components/AnimatedSection'
 import ConsultationForm from '../components/home/ConsultationForm'
-import { australiaCostTierUniversities, australiaUniversitiesDetailed, newZealandCostTierUniversities, newZealandBestValueUniversities, newZealandPrFriendlyFields, newZealandUniversitiesDetailed, universityLinkMap } from '../data/universityList'
+import { australiaCostTierUniversities, australiaUniversitiesDetailed, newZealandCostTierUniversities, newZealandBestValueUniversities, newZealandPrFriendlyFields, newZealandUniversitiesDetailed, southKoreaCostTierUniversities, southKoreaUniversitiesDetailed, malaysiaCostTierUniversities, malaysiaUniversitiesDetailed, universityLinkMap } from '../data/universityList'
 import { toCourseSlug } from '../data/courseGuides'
+import { destinationSeo } from '../data/destinationSeo'
 import { optimizeImageUrl } from '../utils/imageOptimization'
 
 const countryData = {
@@ -184,6 +185,121 @@ const countryData = {
     visa: { type: 'Student Visa / D-Visa', duration: 'Up to 1 year (renewable)', work: 'Part-time during study', processing: '2–4 weeks' },
     requirements: ['Acceptance letter', 'Financial proof', 'Accommodation evidence', 'Health insurance', 'Valid passport', 'No criminal record'],
   },
+  'south-korea': {
+    name: 'South Korea', flag: '🇰🇷', color: 'from-copper-700 to-copper-900',
+    image: 'https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=1200&q=80',
+    tagline: 'Tech powerhouse with generous scholarships',
+    description: 'South Korea has become one of Asia\'s fastest-growing study destinations, combining globally ranked universities, affordable tuition, and some of the most generous scholarships available to international students. Home to Seoul National University, KAIST, Yonsei and Korea University, the country is a world leader in semiconductors, electronics, automotive engineering, AI, and digital media — and its universities work closely with global companies such as Samsung, Hyundai, LG and SK. Tuition at national universities starts from around KRW 4–6 million per year, and most universities offer automatic 30–100% admission scholarships based on GPA and TOPIK level, while the Global Korea Scholarship (GKS) fully funds tuition, airfare, and a monthly living allowance. A growing number of degrees are taught entirely in English, and students who prefer Korean-taught programs can start with a Korean language course on a D-4 visa. International students can work part-time during study, and graduates can move onto the D-10 job-seeker and E-7 work visas. Safe cities, excellent public transport, and a vibrant culture make Korea a rewarding place to live. Our consultancy supports students with university shortlisting, scholarship and GKS applications, document apostille and verification, D-2 visa filing, and pre-departure preparation.',
+    stats: [{ label: 'International Students', value: '200K+' }, { label: 'QS Top 100', value: '5' }, { label: 'Work Hours/Week', value: '20–25hrs' }, { label: 'Job-Seeker Visa', value: 'D-10' }],
+    intakes: ['March (Spring – Main)', 'September (Fall)', 'Korean language: Mar / Jun / Sep / Dec'],
+    popular: ['Engineering', 'Computer Science & IT', 'Business Administration', 'Korean Language', 'Semiconductor & Electronics', 'Data Science & AI', 'Media & Communication', 'International Studies'],
+    cost: { tuition: 'KRW 4M – 14M/year (≈ USD 3,000 – 10,500)', living: 'KRW 9M – 14M/year (≈ USD 6,800 – 10,500)', total: 'KRW 13M – 28M/year (≈ USD 9,800 – 21,000)' },
+    visa: { type: 'D-2 Student Visa (D-4 for language)', duration: 'Up to 2 years, extendable in Korea', work: '20–25 hrs/week in semester (TOPIK based); unlimited in vacations', processing: '2–4 weeks' },
+    requirements: [
+      'Certificate of Admission from a Korean university',
+      'Bank statement — typically USD 18,000–20,000 equivalent (held 1+ month)',
+      'Apostilled or consular-verified academic certificates & transcripts',
+      'TOPIK score (Korean-taught) or IELTS 5.5+/TOEFL 71+ (English-taught)',
+      'Tuberculosis test certificate (required for Bangladesh & several countries)',
+      'Valid passport, visa application form & passport photos',
+      'Study plan and university business registration certificate',
+    ],
+    highlights: {
+      title: 'Why Students Choose South Korea',
+      items: ['GKS full scholarship', '30–100% admission scholarships', 'English-taught degrees', 'Samsung, Hyundai & LG industry links', 'D-10 → E-7 work pathway', 'Very safe cities'],
+      note: 'Korean language ability (TOPIK 3–4+) greatly improves part-time work, scholarship renewals, and graduate job prospects — even for English-taught programs.',
+    },
+    costTiers: {
+      lower: {
+        range: 'Under KRW 6M/year',
+        description: 'National Universities (Best Value)',
+        universities: southKoreaCostTierUniversities.lower,
+        note: 'Government-funded national universities with very low tuition and strong TOPIK-based scholarships — ideal for budget-conscious students.',
+      },
+      middle: {
+        range: 'KRW 6M – 10M/year',
+        description: 'Mid-Range Korean Universities',
+        universities: southKoreaCostTierUniversities.middle,
+        note: 'Includes Seoul National University, Korea\'s top-ranked institution, alongside well-regarded private universities with automatic freshman scholarships.',
+      },
+      higher: {
+        range: 'Above KRW 10M/year',
+        description: 'SKY & Premium Universities',
+        universities: southKoreaCostTierUniversities.higher,
+        note: 'Globally ranked private and science & technology universities. KAIST and POSTECH waive tuition for most admitted international students.',
+      },
+    },
+    universities: southKoreaUniversitiesDetailed,
+    scholarships: [
+      { uni: 'Global Korea Scholarship (GKS)', detail: 'Full tuition, airfare, KRW 1M–1.5M monthly allowance, 1-year Korean language course' },
+      { uni: 'KAIST', detail: 'Full tuition waiver plus monthly stipend for most admitted international students' },
+      { uni: 'POSTECH', detail: 'Full tuition and living stipend across most programs' },
+      { uni: 'Seoul National University', detail: 'SNU Global Scholarship — tuition and living support for top applicants' },
+      { uni: 'Yonsei University', detail: 'Underwood International College merit scholarships up to 100%' },
+      { uni: 'Korea University', detail: 'KU International Student Scholarship 30–100%' },
+      { uni: 'Sungkyunkwan University', detail: 'Admission scholarships 30–100% based on profile' },
+      { uni: 'Hanyang University', detail: 'Freshman scholarships 30–100%, renewable by GPA' },
+      { uni: 'National Universities', detail: 'TOPIK-linked tuition waivers of 30–100%' },
+    ],
+    universitiesNote: 'Tuition figures are indicative undergraduate ranges per year; engineering, medicine and arts programs cost more. Scholarships are usually tied to GPA and TOPIK/English scores and must be maintained each semester — always confirm the latest rates with each university.',
+  },
+  malaysia: {
+    name: 'Malaysia', flag: '🇲🇾', color: 'from-copper-700 to-copper-900',
+    image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=80',
+    tagline: 'UK & Australian degrees at a fraction of the cost',
+    description: 'Malaysia is one of the most affordable and accessible study destinations in the world, offering internationally recognised qualifications at a fraction of the cost of Western countries. Alongside highly ranked public universities such as Universiti Malaya, Malaysia hosts branch campuses of leading foreign universities — including Monash, Nottingham, Heriot-Watt, Curtin and Swinburne — where students earn the same degree awarded at the home campus. Tuition starts from around MYR 15,000 per year and living costs are low, making Malaysia especially attractive for students from Bangladesh and South Asia. English is widely spoken and most degree programs are taught entirely in English. Many universities offer 2+1 and 2+2 credit transfer programs, allowing students to complete part of their degree in Malaysia and finish in Australia or the UK, saving significantly on total cost. The Student Pass process is centralised through Education Malaysia Global Services (EMGS), with relatively simple documentation and fast processing. With a multicultural, Muslim-friendly society, modern cities like Kuala Lumpur and Penang, and a strategic location in Southeast Asia, Malaysia is an excellent launchpad for a global career. Our consultancy guides students through course selection, university and transfer-pathway planning, EMGS applications, and pre-departure preparation.',
+    stats: [{ label: 'International Students', value: '130K+' }, { label: 'Foreign Branch Campuses', value: '10+' }, { label: 'Work (Breaks Only)', value: '20hrs' }, { label: 'Tuition From', value: 'MYR 15K' }],
+    intakes: ['January / February', 'May', 'September (Main)'],
+    popular: ['Business Management', 'Computer Science & IT', 'Engineering', 'Hospitality & Tourism', 'Accounting & Finance', 'Data Science & AI', 'Medicine & Pharmacy', 'Foundation & Diploma Pathways'],
+    cost: { tuition: 'MYR 15,000 – 60,000/year (≈ USD 3,300 – 13,000)', living: 'MYR 18,000 – 30,000/year (≈ USD 3,900 – 6,500)', total: 'MYR 33,000 – 90,000/year (≈ USD 7,200 – 19,500)' },
+    visa: { type: 'Student Pass (via EMGS)', duration: 'Course duration (renewed yearly)', work: '20 hrs/week during semester breaks only', processing: '3–6 weeks' },
+    requirements: [
+      'Offer letter from a Malaysian institution',
+      'EMGS Student Pass application (submitted by the university)',
+      'Passport valid for the full study period (at least 12 months)',
+      'Academic certificates & transcripts',
+      'English proficiency (IELTS 5.5–6.0 / TOEFL / PTE / MUET) or university test',
+      'Pre-arrival medical examination & post-arrival health screening',
+      'Proof of financial support and personal bond (if applicable)',
+    ],
+    highlights: {
+      title: 'Why Students Choose Malaysia',
+      items: ['UK & Australian branch campuses', '2+1 / 2+2 transfer to Australia or UK', 'Low tuition & living costs', 'English-taught degrees', 'Simple EMGS visa process', 'Muslim-friendly & multicultural'],
+      note: 'Transfer programs let you start in Malaysia and graduate in Australia or the UK — a smart way to reduce total cost while earning the same foreign degree.',
+    },
+    costTiers: {
+      lower: {
+        range: 'Under MYR 25,000/year',
+        description: 'Public & Budget-Friendly Universities',
+        universities: malaysiaCostTierUniversities.lower,
+        note: 'Research universities with government funding and some of the lowest international tuition in Asia. Admission can be competitive.',
+      },
+      middle: {
+        range: 'MYR 25,000 – 40,000/year',
+        description: 'Mid-Range Malaysian Universities',
+        universities: malaysiaCostTierUniversities.middle,
+        note: 'Strong private universities with industry-focused programs, frequent merit scholarships, and multiple intakes each year.',
+      },
+      higher: {
+        range: 'Above MYR 40,000/year',
+        description: 'Premium Private & Branch Campuses',
+        universities: malaysiaCostTierUniversities.higher,
+        note: 'Branch campuses award the same degree as the home university in Australia, UK or China — still far cheaper than studying abroad there.',
+      },
+    },
+    universities: malaysiaUniversitiesDetailed,
+    scholarships: [
+      { uni: 'Monash University Malaysia', detail: 'Monash Merit & High Achiever scholarships 25–100%' },
+      { uni: 'University of Nottingham Malaysia', detail: 'Merit scholarships 25–100% for strong academic results' },
+      { uni: "Taylor's University", detail: 'Excellence scholarships up to 100% tuition' },
+      { uni: 'Sunway University', detail: 'Jeffrey Cheah Foundation scholarships up to 100%' },
+      { uni: 'UCSI University', detail: 'Merit scholarships up to 100% tuition' },
+      { uni: 'Asia Pacific University (APU)', detail: 'Merit scholarships 10–30%' },
+      { uni: 'Multimedia University', detail: 'Merit scholarships 10–50%' },
+      { uni: 'Malaysia International Scholarship (MIS)', detail: 'Government scholarship for outstanding postgraduate students' },
+    ],
+    universitiesNote: 'Tuition figures are indicative undergraduate ranges per year and vary by program; medicine, pharmacy and engineering cost more. Scholarship eligibility is usually based on academic results — confirm current offers and intakes directly with each university.',
+  },
 }
 
 const allCountries = Object.keys(countryData)
@@ -327,6 +443,20 @@ export default function Destinations() {
                               <p className="text-xs text-white/40 italic">
                                 The cheapest university isn't always the best choice — these fields sit on residence pathways and tend to have stronger career outcomes.
                               </p>
+                            </>
+                          )}
+
+                          {data.highlights && (
+                            <>
+                              <h4 className="text-sm font-semibold text-white/60 uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <FiTrendingUp className="w-4 h-4 text-copper-400" /> {data.highlights.title}
+                              </h4>
+                              <div className="flex gap-2 mb-2 flex-wrap">
+                                {data.highlights.items.map(f => (
+                                  <span key={f} className="px-3 py-1 glass-card text-sm text-copper-400">{f}</span>
+                                ))}
+                              </div>
+                              <p className="text-xs text-white/40 italic">{data.highlights.note}</p>
                             </>
                           )}
                         </div>
@@ -583,6 +713,24 @@ export default function Destinations() {
                     )}
                   </motion.div>
                 </AnimatePresence>
+
+                {/* FAQs (mirrored in FAQPage structured data from destinationSeo) */}
+                {destinationSeo[selected]?.faqs && (
+                  <div className="glass-card p-6 mt-8">
+                    <h3 className="font-semibold text-white mb-4">Frequently Asked Questions — Study in {data.name}</h3>
+                    <div className="space-y-3">
+                      {destinationSeo[selected].faqs.map(f => (
+                        <details key={f.question} className="group rounded-xl bg-white/5 p-4">
+                          <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-medium text-white">
+                            {f.question}
+                            <FiArrowRight className="w-4 h-4 text-copper-400 flex-shrink-0 transition-transform group-open:rotate-90" />
+                          </summary>
+                          <p className="text-sm text-white/60 leading-relaxed mt-3">{f.answer}</p>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </motion.div>
             )}
           </AnimatePresence>

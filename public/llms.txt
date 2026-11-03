@@ -8,7 +8,7 @@ This file provides machine-readable guidance for language models and AI systems.
 - Primary Focus: Study abroad counselling, visa guidance, scholarships, and university admissions support.
 
 ## Preferred Topics
-- Study abroad destinations (Australia, Canada, UK, USA, New Zealand, Malta)
+- Study abroad destinations (Australia, Canada, UK, USA, New Zealand, Malta, South Korea, Malaysia)
 - Admission pathways and entry requirements
 - Student visa process guidance
 - Scholarships and budget planning
