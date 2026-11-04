@@ -74,7 +74,7 @@ function EnrollBar() {
             {/* the batch line is the first thing to go when width is tight */}
             <p
               className={`hidden sm:block text-[10px] sm:text-xs leading-tight truncate ${
-                isDark ? 'text-slate-400' : 'text-copper-700/70'
+                isDark ? 'text-slate-400' : 'text-copper-900/80'
               }`}
             >
               IELTS স্টুডিও ব্যাচ · ২৭টি ক্লাস
@@ -83,7 +83,7 @@ function EnrollBar() {
               <span className="text-base sm:text-lg font-black gradient-text">{pricing.current}</span>
               <span
                 className={`text-xs sm:text-sm line-through ${
-                  isDark ? 'text-slate-500' : 'text-copper-700/50'
+                  isDark ? 'text-slate-500' : 'text-copper-800/70'
                 }`}
               >
                 {pricing.original}
@@ -108,10 +108,10 @@ export default function IeltsProgram() {
   const { isDark } = useTheme()
   const [openFaq, setOpenFaq] = useState(0)
 
-  const MUTED = isDark ? 'text-slate-400' : 'text-copper-700/70'
+  const MUTED = isDark ? 'text-slate-400' : 'text-copper-900/80'
   const HEADING = isDark ? 'text-white' : 'text-copper-900'
-  const STRUCK = isDark ? 'text-slate-500' : 'text-copper-700/50'
-  const SUBTLE = isDark ? 'text-slate-500' : 'text-copper-700/60'
+  const STRUCK = isDark ? 'text-slate-500' : 'text-copper-800/70'
+  const SUBTLE = isDark ? 'text-slate-500' : 'text-copper-900/75'
 
   return (
     <div className="ielts-page relative pt-20" lang="bn">

@@ -57,7 +57,7 @@ export default function ContactForm({
           <FiCheckCircle className="w-10 h-10 text-copper-400" />
         </div>
         <h3 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-copper-900'} mb-3`}>{successTitle}</h3>
-        <p className={isDark ? 'text-slate-400' : 'text-copper-700/70'}>{successDescription}</p>
+        <p className={isDark ? 'text-slate-400' : 'text-copper-900/80'}>{successDescription}</p>
         <button
           onClick={() => {
             setSent(false)
@@ -74,7 +74,7 @@ export default function ContactForm({
   return (
     <div className="glass-card p-8 md:p-10">
       <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-copper-900'} mb-2`}>{heading}</h2>
-      <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-copper-700/60'} mb-6`}>{description}</p>
+      <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-copper-900/75'} mb-6`}>{description}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -158,7 +158,7 @@ export default function ContactForm({
           )}
         </motion.button>
 
-        <p className={`text-xs text-center ${isDark ? 'text-slate-600' : 'text-copper-700/50'}`}>
+        <p className={`text-xs text-center ${isDark ? 'text-slate-600' : 'text-copper-800/70'}`}>
           By submitting, you agree to our privacy policy. We respect your data.
         </p>
       </form>

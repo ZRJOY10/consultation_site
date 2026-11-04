@@ -3,7 +3,7 @@ import AnimatedSection from '../AnimatedSection'
 import { Link } from 'react-router-dom'
 import { FiArrowRight } from 'react-icons/fi'
 import { useTheme } from '../../context/ThemeContext'
-import { featuredAustralianUniversities as universities } from '../../data/universityList'
+import { featuredUniversities as universities } from '../../data/universityList'
 import SectionBadge from '../SectionBadge'
 import UniversityLogo from '../UniversityLogo'
 
@@ -11,7 +11,7 @@ export default function FeaturedUniversities() {
   const { isDark } = useTheme()
 
   return (
-    <section aria-label="Featured university partners" className="py-28 relative overflow-hidden">
+    <section aria-label="Featured university partners" className="py-16 md:py-20 relative overflow-hidden">
       <div className={`absolute inset-0 pointer-events-none ${
         isDark ? 'bg-gradient-to-b from-copper-950/10 to-transparent' : 'bg-gradient-to-b from-copper-100/30 to-transparent'
       }`} />
@@ -21,9 +21,9 @@ export default function FeaturedUniversities() {
 
       <div className="max-w-7xl mx-auto px-6">
         <AnimatedSection className="text-center mb-16">
-          <SectionBadge variant="solid" size="lg">Our University Partners</SectionBadge>
+          <SectionBadge variant="solid" size="lg">Top Universities</SectionBadge>
           <p className="section-subtitle">
-            Selected Australian universities from our destination cost section with direct website links.
+            Universities our students apply to across Australia, New Zealand, South Korea, the UK, Canada and beyond.
           </p>
         </AnimatedSection>
 
@@ -35,7 +35,7 @@ export default function FeaturedUniversities() {
                 <motion.div
                   whileHover={{ scale: 1.04, y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  className={`${isDark ? 'bg-copper-900/30 glass-card-hover' : 'bg-copper-50 border border-copper-200/40 rounded-2xl shadow-sm hover:shadow-md'} p-5 flex flex-col items-center text-center gap-3 cursor-pointer`}
+                  className={`${isDark ? 'bg-copper-900/30 glass-card-hover' : 'bg-white border border-copper-200/60 rounded-2xl shadow-sm hover:shadow-md'} p-5 flex flex-col items-center text-center gap-3 cursor-pointer`}
                 >
                   <UniversityLogo
                     name={uni.name}
@@ -47,11 +47,10 @@ export default function FeaturedUniversities() {
                     imageClassName="absolute inset-0 w-full h-full object-contain p-2 bg-white"
                   />
                   <div>
-                    <p className={`text-sm font-semibold leading-tight mb-1 ${isDark ? 'text-white' : 'text-copper-900'}`}>{uni.name}</p>
-                    <div className="flex items-center justify-center gap-2">
-                      <span className={`text-xs ${isDark ? 'text-slate-500' : 'text-copper-700/60'}`}>Australia</span>
-                      <span className={`w-1 h-1 rounded-full ${isDark ? 'bg-slate-600/40' : 'bg-copper-400/30'}`} />
-                      <span className={`text-xs font-medium ${isDark ? 'text-copper-400' : 'text-copper-600'}`}>{uni.tuition}</span>
+                    <p className={`text-base font-semibold leading-tight mb-1 ${isDark ? 'text-white' : 'text-copper-900'}`}>{uni.name}</p>
+                    <div className="flex flex-col items-center gap-0.5">
+                      <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-copper-900/75'}`}>{uni.flag} {uni.country}</span>
+                                            <span className={`text-xs font-medium ${isDark ? 'text-copper-400' : 'text-copper-700'}`}>{uni.tuition}/yr</span>
                     </div>
                   </div>
                 </motion.div>
@@ -62,8 +61,7 @@ export default function FeaturedUniversities() {
 
         {/* Show more */}
         <AnimatedSection className="text-center">
-          <p className={`text-sm mb-6 ${isDark ? 'text-slate-500' : 'text-copper-700/60'}`}>Open any card to visit the official university website.</p>
-          <Link to="/universities" className="btn-primary">
+                    <Link to="/universities" className="btn-primary">
             View All Universities <FiArrowRight className="w-4 h-4" />
           </Link>
         </AnimatedSection>

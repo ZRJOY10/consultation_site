@@ -31,7 +31,7 @@ export default function DestinationCourse() {
     return (
       <div className="pt-20">
         <section aria-label="Course page unavailable message" className="py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-copper-900/20 to-copper-700/10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <Link to={`/destinations/${country}`} className="inline-flex items-center gap-2 text-sm text-copper-500 hover:text-copper-400 transition-colors mb-6">
               <FiArrowLeft className="w-4 h-4" /> Back to {countryLabel}
@@ -54,7 +54,7 @@ export default function DestinationCourse() {
   return (
     <div className="pt-20">
       <section aria-label="Course guide hero" className="py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-copper-900/30 to-copper-700/10 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
         <div className="absolute -top-24 -right-20 w-80 h-80 bg-copper-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-copper-700/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6">

@@ -16,7 +16,7 @@ export default function HomeFaqSection() {
           <h2 className={`text-3xl md:text-4xl font-bold font-poppins mb-4 ${isDark ? 'text-white' : 'text-copper-900'}`}>
             Frequently Asked Questions
           </h2>
-          <p className={`${isDark ? 'text-slate-400' : 'text-copper-700/70'}`}>
+          <p className={`${isDark ? 'text-slate-400' : 'text-copper-900/80'}`}>
             Quick answers about admissions, visas, scholarships, and timelines.
           </p>
         </AnimatedSection>

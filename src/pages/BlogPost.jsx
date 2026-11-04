@@ -11,7 +11,7 @@ export default function BlogPost() {
     return (
       <div className="pt-20">
         <section className="py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-copper-900/20 to-copper-700/10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <Link to="/blog" className="inline-flex items-center gap-2 text-white hover:text-white/80 transition-colors mb-6">
               <FiArrowLeft className="w-4 h-4" /> Back to Blog

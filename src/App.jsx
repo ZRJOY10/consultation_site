@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation, matchPath } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, matchPath } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
@@ -18,7 +18,6 @@ const Destinations = lazy(() => import('./pages/Destinations'))
 const Universities = lazy(() => import('./pages/Universities'))
 const PTETraining = lazy(() => import('./pages/PTETraining'))
 const IeltsProgram = lazy(() => import('./pages/IeltsProgram'))
-const StudentSuccess = lazy(() => import('./pages/StudentSuccess'))
 const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -38,7 +37,6 @@ const STATIC_ROUTES = [
   '/universities',
   '/pte-training',
   '/ielts-program',
-  '/student-success',
   '/blog',
   '/contact',
   '/book-consultation',
@@ -56,10 +54,15 @@ function isKnownRoute(pathname) {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
+    if (hash) {
+      // Lazy pages render after this effect, so wait a tick for the target to exist.
+      const timer = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 300)
+      return () => clearTimeout(timer)
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 
@@ -111,9 +114,9 @@ function organizationSchema() {
     sameAs: [
       'https://www.facebook.com/share/1HyZANYn9a/?mibextid=wwXIfr',
       'https://www.instagram.com/globaltalenteducationau/',
-      'https://www.linkedin.com/company/global-talent',
+      'https://www.linkedin.com/in/dr-kazi-saiful-islam-b695311b1/',
       'https://www.youtube.com/@Globaltalenteducation',
-      'https://twitter.com/GlobalTalent',
+      'https://x.com/GlobalTalentEdu',
     ],
   }
 }
@@ -140,8 +143,9 @@ function localBusinessSchema() {
     sameAs: [
       'https://www.facebook.com/share/1HyZANYn9a/?mibextid=wwXIfr',
       'https://www.instagram.com/globaltalenteducationau/',
-      'https://www.linkedin.com/company/global-talent',
+      'https://www.linkedin.com/in/dr-kazi-saiful-islam-b695311b1/',
       'https://youtube.com/@globaltalenteducationcon?si=PUDihdRoqSX8CLri',
+      'https://x.com/GlobalTalentEdu',
     ],
   }
 }
@@ -318,12 +322,6 @@ function RouteSeo() {
         'Join the Global Talent IELTS studio batch: 25 private live Zoom classes with recordings, full mock tests, and personal feedback from a Band 8 mentor for BDT 3,500.',
       keywords: 'IELTS course Bangladesh, IELTS live class online, IELTS Band 8 mentor, IELTS batch price, IELTS preparation Dhaka',
     },
-    '/student-success': {
-      title: 'Student Success Stories | Global Talent Education',
-      description:
-        'Read real student outcomes including visa approvals, scholarship wins, and university admissions across top destinations.',
-      keywords: 'student success stories, visa approval stories, scholarship success',
-    },
     '/blog': {
       title: 'Study Abroad Blog | Global Talent Education',
       description:
@@ -431,7 +429,7 @@ export default function App() {
               <Route path="/universities" element={<Universities />} />
               <Route path="/pte-training" element={<PTETraining />} />
               <Route path="/ielts-program" element={<IeltsProgram />} />
-              <Route path="/student-success" element={<StudentSuccess />} />
+              <Route path="/student-success" element={<Navigate to="/about" replace />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/contact" element={<Contact />} />

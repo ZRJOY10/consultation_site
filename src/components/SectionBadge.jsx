@@ -11,8 +11,8 @@ export default function SectionBadge({
   }
 
   const variantClasses = {
-    soft: 'bg-copper-600/20 border-copper-500/30 text-copper-400',
-    subtle: 'bg-copper-600/10 border-copper-500/20 text-copper-400',
+    soft: 'bg-copper-600/15 border-copper-500/30 text-copper-700 dark:text-copper-300',
+    subtle: 'bg-copper-600/10 border-copper-500/25 text-copper-700 dark:text-copper-300',
     solid: 'bg-copper-600 border-copper-500/20 text-white',
   }
 
@@ -20,7 +20,7 @@ export default function SectionBadge({
   const resolvedVariant = variantClasses[variant] || variantClasses.soft
 
   return (
-    <span className={`inline-block ${resolvedSize} rounded-full border font-medium ${resolvedVariant} ${className}`}>
+    <span className={`inline-block ${resolvedSize} rounded-full border font-semibold ${resolvedVariant} ${className}`}>
       {children}
     </span>
   )

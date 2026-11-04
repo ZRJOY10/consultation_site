@@ -175,7 +175,7 @@ const countryData = {
   },
   malta: {
     name: 'Malta', flag: '🇲🇹', color: 'from-copper-700 to-copper-900',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1584348059301-bb1d44173050?w=1200&q=80',
     tagline: 'Affordable EU education, Mediterranean lifestyle',
     description: 'Malta offers affordable EU-recognized education in an English-speaking Mediterranean island nation. As an EU member, Maltese qualifications are recognized across Europe, opening doors to 27+ countries.',
     stats: [{ label: 'English Speaking', value: '100%' }, { label: 'EU Recognition', value: '27 countries' }, { label: 'Tuition', value: 'Affordable' }, { label: 'Safe Index', value: 'Top 10' }],
@@ -302,7 +302,8 @@ const countryData = {
   },
 }
 
-const allCountries = Object.keys(countryData)
+// Display order: Australia, New Zealand and South Korea first, matching the navbar
+const allCountries = ['australia', 'new-zealand', 'south-korea', 'canada', 'uk', 'usa', 'malaysia', 'malta']
 
 // Mapping of university display names to official website URLs (fallback for tier cards)
 const uniLinks = universityLinkMap
@@ -318,7 +319,7 @@ export default function Destinations() {
     <div className="pt-20">
       {/* Hero */}
       <section aria-label="Destinations page hero" className="py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-copper-900/10 to-copper-900/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-poppins leading-tight mb-6">
             Study <span className="gradient-text-gold">Destinations</span>
@@ -332,7 +333,7 @@ export default function Destinations() {
       {/* Country selector */}
       <section aria-label="Destination comparison and country details" className="pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-bold text-white mb-6 text-center">Compare Study Destinations by Country</h2>
+          <h2 className="text-2xl font-bold text-copper-900 dark:text-white mb-6 text-center">Compare Study Destinations by Country</h2>
           <div className="flex flex-wrap gap-3 justify-center mb-12">
             {allCountries.map(c => {
               const d = countryData[c]

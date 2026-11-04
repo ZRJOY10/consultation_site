@@ -49,7 +49,7 @@ export default function EnrollmentSection() {
   const { isDark } = useTheme()
   const [copied, setCopied] = useState(false)
 
-  const MUTED = isDark ? 'text-slate-400' : 'text-copper-700/70'
+  const MUTED = isDark ? 'text-slate-400' : 'text-copper-900/80'
   const HEADING = isDark ? 'text-white' : 'text-copper-900'
 
   const copyNumber = async () => {
@@ -65,7 +65,7 @@ export default function EnrollmentSection() {
 
   return (
     <section id="enroll" aria-label="IELTS batch enrollment and payment" className="py-12 sm:py-14 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-copper-950/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-copper-500/5 to-transparent pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-copper-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
@@ -189,7 +189,7 @@ export default function EnrollmentSection() {
 
               <div className="flex items-end gap-3 flex-wrap">
                 <span className="text-2xl sm:text-3xl font-black gradient-text leading-none">{pricing.current}</span>
-                <span className={`text-sm line-through pb-0.5 ${isDark ? 'text-slate-500' : 'text-copper-700/50'}`}>{pricing.original}</span>
+                <span className={`text-sm line-through pb-0.5 ${isDark ? 'text-slate-500' : 'text-copper-800/70'}`}>{pricing.original}</span>
               </div>
 
               {/* <div className="offer-stripes mt-3 rounded-lg border border-copper-500/30 px-3 py-2 flex items-center gap-2">

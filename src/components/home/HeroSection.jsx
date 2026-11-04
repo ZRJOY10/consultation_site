@@ -1,20 +1,24 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { FiArrowRight, FiPlay, FiPlusCircle, FiUsers, FiBarChart2, FiActivity, FiMic } from 'react-icons/fi'
-import { HiSparkles } from 'react-icons/hi'
+import { FiArrowRight, FiCheckCircle, FiMic } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa6'
 import { useTheme } from '../../context/ThemeContext'
 import worldSvg from '../../assets/svg/world.svg'
-import { toCourseSlug } from '../../data/courseGuides'
+import { contact } from '../../data/contact'
 
 const heroMapPreloadUrl = new URL('../../assets/svg/world.svg', import.meta.url).href
 
-const topAustraliaCourses = [
-  { name: 'Nursing', meta: 'Healthcare Pathway', icon: FiPlusCircle },
-  { name: 'Social Work', meta: 'Community Impact', icon: FiUsers },
-  { name: 'Business Analytics', meta: 'Data & Strategy', icon: FiBarChart2 },
-  { name: 'Laboratory Medicine', meta: 'Clinical Science', icon: FiActivity },
+const heroDestinations = [
+  { id: 'australia', name: 'Australia', flag: '🇦🇺' },
+  { id: 'new-zealand', name: 'New Zealand', flag: '🇳🇿' },
+  { id: 'south-korea', name: 'South Korea', flag: '🇰🇷' },
+  { id: 'canada', name: 'Canada', flag: '🇨🇦' },
+  { id: 'uk', name: 'United Kingdom', flag: '🇬🇧' },
+  { id: 'malaysia', name: 'Malaysia', flag: '🇲🇾' },
 ]
+
+const trustPoints = ['Free first consultation', 'Admission, scholarship & visa support', 'Offices in Dhaka & Sydney']
 
 /* Subtle stars (25) dark mode only */
 const stars = Array.from({ length: 25 }, (_, i) => ({
@@ -69,6 +73,22 @@ const flights = [
     dur: 14, delay: 3, primary: false,
     darkColor: '#fbbf24', lightColor: '#d4a574',
   },
+  {
+    id: 'bd-sel',
+    path: 'M 1490 355 C 1550 280, 1620 245, 1682 270',
+    from: { x: 1490, y: 355, label: 'Dhaka' },
+    to: { x: 1682, y: 270, label: 'Seoul' },
+    dur: 7, delay: 1.5, primary: false,
+    darkColor: '#f472b6', lightColor: '#b87333',
+  },
+  {
+    id: 'bd-kul',
+    path: 'M 1490 355 C 1490 420, 1520 460, 1549 474',
+    from: { x: 1490, y: 355, label: 'Dhaka' },
+    to: { x: 1549, y: 474, label: 'Kuala Lumpur' },
+    dur: 6, delay: 2.5, primary: false,
+    darkColor: '#a3e635', lightColor: '#9a5f29',
+  },
 ]
 
 export default function HeroSection() {
@@ -114,7 +134,7 @@ export default function HeroSection() {
       <div className={`absolute inset-0 transition-colors duration-500 ${
         isDark
           ? 'bg-gradient-to-b from-copper-950 via-copper-900 to-copper-950'
-          : 'bg-gradient-to-b from-copper-50 via-copper-100 to-copper-50'
+          : 'bg-gradient-to-b from-white via-copper-50 to-[#fffaf5]'
       }`} />
 
       <motion.div
@@ -202,10 +222,12 @@ export default function HeroSection() {
             ))}
           </g>
 
+          {!isSmall && <>
           <text x="1490" y="338" fill={accent} fontSize="14" fontFamily="Inter, sans-serif"
             textAnchor="middle" opacity="0.65" fontWeight="700" letterSpacing="1.5">BD</text>
           <text x="1720" y="665" fill={accent} fontSize="16" fontFamily="Inter, sans-serif"
             textAnchor="middle" opacity="0.55" fontWeight="700" letterSpacing="1.5">AUS</text>
+          </>}
 
           {flights.map((f) => {
             const totalCycle = `${f.dur}s`
@@ -241,6 +263,7 @@ export default function HeroSection() {
                   </circle>
                 )}
 
+                {!isSmall && <>
                 <text x={f.from.x} y={f.from.y + (isPrimary ? 30 : 22)} fill={color}
                   fontSize={isPrimary ? '13' : '10'} fontFamily="Inter, sans-serif"
                   textAnchor="middle" opacity={isPrimary ? '0.55' : '0.35'} fontWeight="500" letterSpacing="0.5">
@@ -251,6 +274,7 @@ export default function HeroSection() {
                   textAnchor="middle" opacity={isPrimary ? '0.55' : '0.35'} fontWeight="500" letterSpacing="0.5">
                   {f.to.label}
                 </text>
+                </>}
 
                 <g filter="url(#softGlow)">
                   <animateMotion dur={totalCycle} begin={`${f.delay}s`} repeatCount="indefinite"
@@ -282,122 +306,93 @@ export default function HeroSection() {
       <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 pointer-events-none"
         style={{ background: isDark
           ? 'linear-gradient(to bottom, transparent, #0c1222)'
-          : 'linear-gradient(to bottom, transparent, #faf8f5)' }} />
+          : 'linear-gradient(to bottom, transparent, #fffaf5)' }} />
 
       <div className="absolute top-0 left-0 right-0 h-24 sm:h-32 pointer-events-none"
         style={{ background: isDark
           ? 'linear-gradient(to top, transparent, rgba(8,14,26,0.5))'
           : 'linear-gradient(to top, transparent, rgba(250,248,245,0.3))' }} />
 
-      <motion.div style={{ opacity }} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-20 w-full">
-        <div className="max-w-4xl">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <Link
-              to="/ielts-program"
-              className={`inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium mb-6 border transition-colors group ${
-                isDark
-                  ? 'bg-copper-500/[0.08] border-copper-400/20 text-copper-300 hover:border-copper-400/40'
-                  : 'bg-copper-600/[0.06] border-copper-400/20 text-copper-700 hover:border-copper-500/40'
-              }`}
-            >
-              <HiSparkles className={`w-4 h-4 ${isDark ? 'text-copper-400' : 'text-copper-500'}`} />
-              <span className="font-semibold">New:</span> IELTS Studio Batch — ৳3,500
-              <span className={`line-through ${isDark ? 'text-slate-500' : 'text-copper-700/50'}`}>৳7,000</span>
-              <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-          </motion.div>
+      <motion.div style={{ opacity }} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24 w-full">
+        <div className="max-w-3xl">
+          <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-6 ${
+              isDark ? 'bg-copper-500/10 text-copper-300' : 'bg-copper-600/10 text-copper-800'
+            }`}>
+            🎓 Higher Study Abroad Consultancy
+          </motion.p>
 
           <motion.h1 initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-[2.1rem] sm:text-4xl md:text-5xl lg:text-6xl font-black font-poppins leading-[0.96] sm:leading-[1.02] mb-4 sm:mb-6 tracking-tight sm:tracking-[0.04em]">
-            <span className={isDark ? 'text-white' : 'text-copper-900'}>Study Abroad </span> <br />
-            <span className="gradient-text">Consultancy</span><br />
-            <span className={isDark ? 'text-white' : 'text-copper-900'}>For Your Dream University</span>
+            className="text-4xl sm:text-5xl lg:text-6xl font-black font-poppins leading-[1.1] mb-6 tracking-tight">
+            <span className={isDark ? 'text-white' : 'text-copper-900'}>Study Abroad at Your </span>
+            <span className="gradient-text">Dream University</span>
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className={`text-sm sm:text-base md:text-lg max-w-2xl mb-8 sm:mb-10 leading-relaxed ${
-              isDark ? 'text-slate-400' : 'text-copper-700/70'
+            className={`text-lg sm:text-xl max-w-2xl mb-8 leading-relaxed ${
+              isDark ? 'text-slate-300' : 'text-copper-900/80'
             }`}>
-            Expert guidance for study abroad, visa processing, scholarships, and career planning.
-            Turn your international education goals into reality with Australia&apos;s trusted education consultancy.
+            Bachelor&apos;s, Master&apos;s and PhD admissions, scholarships and student visas — guided by
+            a PhD-qualified team, from your first question to your first day on campus.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-12 sm:mb-16">
-            <Link to="/book-consultation" className="btn-primary text-sm sm:text-base group">
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
+            <Link to="/book-consultation" className="btn-primary justify-center text-base group">
               Book Free Consultation
               <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-            <Link to="/destinations" className="btn-secondary text-sm sm:text-base group">
-              <FiPlay className="w-4 h-4" />
-              Explore Destinations
-            </Link>
-            <Link to="/ielts-program" className="btn-secondary text-sm sm:text-base group">
-              <FiMic className="w-4 h-4" />
-              IELTS Batch
-            </Link>
+            <a href={contact.bdWhatsappLink} target="_blank" rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-white bg-[#25D366] hover:bg-[#1ebe5a] transition-colors">
+              <FaWhatsapp className="w-5 h-5" />
+              WhatsApp Us
+            </a>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-12">
-            {topAustraliaCourses.map(({ name, meta, icon: Icon }, i) => (
-              <motion.div key={name} initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
-                className="glass-card transition-all duration-300 hover:scale-[1.02] hover:border-copper-500/30">
-                <Link
-                  to={`/destinations/australia/${toCourseSlug(name)}`}
-                  className="block p-3 sm:p-4 text-center"
-                >
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 mx-auto mb-2 rounded-lg bg-copper-600/15 border border-copper-500/20 flex items-center justify-center">
-                    <Icon className={`w-4 h-4 ${isDark ? 'text-copper-400' : 'text-copper-700'}`} />
-                  </div>
-                  <div className={`text-sm sm:text-base font-semibold font-poppins ${isDark ? 'text-white' : 'text-copper-900'}`}>{name}</div>
-                  <div className={`text-[10px] sm:text-xs mt-1 ${isDark ? 'text-slate-500' : 'text-copper-600/60'}`}>{meta}</div>
-                  <div className="text-[10px] sm:text-xs mt-2 text-copper-500 inline-flex items-center gap-1">
-                    View course <FiArrowRight className="w-3 h-3" />
-                  </div>
-                </Link>
-              </motion.div>
+          <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.4 }}
+            className={`flex flex-wrap gap-x-6 gap-y-2 mb-10 text-sm sm:text-base ${isDark ? 'text-slate-300' : 'text-copper-900/80'}`}>
+            {trustPoints.map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <FiCheckCircle className="w-4 h-4 text-copper-500 flex-shrink-0" /> {point}
+              </li>
             ))}
+          </motion.ul>
 
-            {/* IELTS studio batch — launch highlight */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.9, duration: 0.5 }}
-              className="col-span-2 md:col-span-4 lg:col-span-1 glass-card relative overflow-hidden transition-all duration-300 hover:scale-[1.02] border-copper-500/40"
-            >
-              <span className="absolute top-0 right-0 bg-copper-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg tracking-wide">
-                NEW
-              </span>
-              <Link to="/ielts-program" className="block p-3 sm:p-4 text-center">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 mx-auto mb-2 rounded-lg bg-copper-600/25 border border-copper-500/30 flex items-center justify-center">
-                  <FiMic className={`w-4 h-4 ${isDark ? 'text-copper-300' : 'text-copper-700'}`} />
-                </div>
-                <div className={`text-sm sm:text-base font-semibold font-poppins ${isDark ? 'text-white' : 'text-copper-900'}`}>
-                  IELTS Batch
-                </div>
-                <div className={`text-[10px] sm:text-xs mt-1 ${isDark ? 'text-slate-500' : 'text-copper-600/60'}`}>
-                  Band 8 Mentor · 27 Classes
-                </div>
-                <div className="text-[10px] sm:text-xs mt-2 text-copper-500 inline-flex items-center gap-1">
-                  <span className="font-bold">৳3,500</span>
-                  <span className={`line-through ${isDark ? 'text-slate-600' : 'text-copper-700/40'}`}>৳7,000</span>
-                  <FiArrowRight className="w-3 h-3" />
-                </div>
+          <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}>
+            <p className={`text-sm font-semibold uppercase tracking-wider mb-3 ${isDark ? 'text-slate-400' : 'text-copper-800/80'}`}>
+              Where do you want to study?
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {heroDestinations.map(({ id, name, flag }) => (
+                <Link key={id} to={`/destinations/${id}`}
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm sm:text-base font-medium border transition-all hover:-translate-y-0.5 ${
+                    isDark
+                      ? 'bg-white/5 border-white/10 text-white hover:border-copper-400/50'
+                      : 'bg-white border-copper-200 text-copper-900 shadow-sm hover:border-copper-500 hover:shadow'
+                  }`}>
+                  <span className="text-lg leading-none">{flag}</span> {name}
+                </Link>
+              ))}
+              <Link to="/destinations"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm sm:text-base font-semibold text-copper-600 hover:text-copper-700">
+                All destinations <FiArrowRight className="w-4 h-4" />
               </Link>
-            </motion.div>
+            </div>
+            <Link to="/ielts-program"
+              className={`mt-6 inline-flex items-center gap-2 text-sm ${isDark ? 'text-slate-400 hover:text-copper-300' : 'text-copper-800/80 hover:text-copper-700'}`}>
+              <FiMic className="w-4 h-4" /> Need IELTS? Join our IELTS Studio Batch — ৳3,500
+              <FiArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </motion.div>
         </div>
       </motion.div>
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10">
+        className="hidden sm:block absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
         <motion.div animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
           className={`w-6 h-10 border rounded-full flex items-start justify-center p-1.5 ${

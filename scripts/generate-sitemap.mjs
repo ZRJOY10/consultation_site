@@ -12,7 +12,6 @@ const staticRoutes = [
   '/universities',
   '/pte-training',
   '/ielts-program',
-  '/student-success',
   '/blog',
   '/contact',
   '/book-consultation',

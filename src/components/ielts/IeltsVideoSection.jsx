@@ -30,7 +30,7 @@ export default function IeltsVideoSection({
   // it is instead of locking the frame to one ratio.
   const [ratio, setRatio] = useState('16 / 9')
 
-  const MUTED = isDark ? 'text-slate-400' : 'text-copper-700/70'
+  const MUTED = isDark ? 'text-slate-400' : 'text-copper-900/80'
 
   const handlePlay = () => {
     setStarted(true)

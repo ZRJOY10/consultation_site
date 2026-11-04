@@ -171,7 +171,7 @@ export default function AdminDashboard() {
                         </td>
                         <td className="px-4 py-3 text-xs text-white/30 hidden sm:table-cell">{app.date}</td>
                         <td className="px-4 py-3">
-                          <button className="text-copper-700/50 hover:text-copper-900 transition-colors">
+                          <button className="text-copper-800/70 hover:text-copper-900 transition-colors">
                             <FiEye className="w-4 h-4" />
                           </button>
                         </td>

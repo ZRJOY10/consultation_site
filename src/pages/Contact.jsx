@@ -1,15 +1,17 @@
 import { motion } from 'framer-motion'
-import { FiPhone, FiMail, FiMapPin, FiClock, FiChevronDown } from 'react-icons/fi'
+import { FiPhone, FiMail, FiMapPin, FiChevronDown } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { useState } from 'react'
 import AnimatedSection from '../components/AnimatedSection'
 import ContactForm from '../components/forms/ContactForm'
 import { offices } from '../data/addresses'
+import { contact } from '../data/contact'
+import ConsultantCards from '../components/ConsultantCards'
 
 const contactInfo = [
-  { icon: FaWhatsapp, title: 'WhatsApp Us', value: '+61 414 248 167', sub: 'Mon-Sat 9AM-6PM', href: 'https://wa.me/61414248167', color: 'from-copper-600 to-copper-400' },
-  { icon: FiMail, title: 'Email Us', value: 'info@globaltalentedu.au', sub: 'Reply within 24 hours', href: 'mailto:info@globaltalentedu.au', color: 'from-copper-600 to-copper-400' },
-  { icon: FiClock, title: 'Office Hours', value: 'Mon - Saturday', sub: '9:00 AM – 6:00 PM', href: null, color: 'from-copper-600 to-copper-400' },
+  { icon: FaWhatsapp, title: 'WhatsApp (Bangladesh)', value: contact.bdPhone, sub: contact.hours, href: contact.bdWhatsappLink, color: 'from-copper-600 to-copper-400' },
+  { icon: FiMail, title: 'Email Us', value: contact.bdEmail, sub: 'Reply within 24 hours', href: `mailto:${contact.bdEmail}`, color: 'from-copper-600 to-copper-400' },
+  { icon: FiPhone, title: 'Call Australia', value: contact.auPhone, sub: contact.auEmail, href: contact.auTelLink, color: 'from-copper-600 to-copper-400' },
 ]
 
 export default function Contact() {
@@ -18,12 +20,12 @@ export default function Contact() {
     <div className="pt-20">
       {/* Hero */}
       <section aria-label="Contact page hero" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-copper-900/10 to-copper-900/10 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-poppins leading-tight mb-6">
             Get In <span className="gradient-text">Touch</span>
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-base sm:text-lg md:text-xl text-copper-800/80 max-w-2xl mx-auto">
+          <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-base sm:text-lg md:text-xl text-copper-900/80 max-w-2xl mx-auto">
             Have questions about studying abroad? Our team is ready to help. Reach out and we'll respond within 24 hours.
           </motion.p>
         </div>
@@ -32,7 +34,7 @@ export default function Contact() {
       {/* Contact cards */}
       <section aria-label="Contact methods and form" className="pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-bold text-white mb-6">Contact Our Study Abroad Team</h2>
+          <h2 className="text-2xl font-bold text-copper-900 dark:text-white mb-6">Contact Our Study Abroad Team</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
             {contactInfo.map(({ icon: Icon, title, value, sub, href, color }, i) => (
               <AnimatedSection key={title} delay={i * 0.1}>
@@ -125,11 +127,11 @@ export default function Contact() {
             <AnimatedSection direction="left">
               {/* Map placeholder */}
               <div className="glass-card overflow-hidden rounded-2xl mb-6 h-56 relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-copper-900/30 to-copper-900/20 flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 flex items-center justify-center">
                   <div className="text-center">
                     <FiMapPin className="w-10 h-10 text-copper-400 mx-auto mb-2" />
-                    <p className="text-white/60 text-sm"> Level 16 & 17 , 1 Denison Street, North Sydney, NSW 2060</p>
-                    <p className="text-white/40 text-xs">North Sydney, Australia</p>
+                    <p className="text-white/60 text-sm">{offices[0].address}</p>
+                    <p className="text-white/40 text-xs">Dhaka, Bangladesh</p>
                   </div>
                 </div>
                 {/* Grid pattern */}
@@ -177,6 +179,8 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <ConsultantCards title="Meet Our Consultants" />
     </div>
   )
 }

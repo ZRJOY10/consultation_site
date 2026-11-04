@@ -99,6 +99,26 @@ export const featuredAustralianUniversities = [
   { name: 'Australian National University', tuition: 'AUD 38,000 – 47,000', link: 'https://www.anu.edu.au' },
 ]
 
+// Home page showcase — a spread across destinations rather than one country
+export const featuredUniversities = [
+  { name: 'University of Melbourne', country: 'Australia', flag: '🇦🇺', tuition: 'AUD 40,000 – 60,000', link: 'https://www.unimelb.edu.au' },
+  { name: 'Monash University', country: 'Australia', flag: '🇦🇺', tuition: 'AUD 38,000 – 50,000', link: 'https://www.monash.edu' },
+  { name: 'Federation University Australia', country: 'Australia', flag: '🇦🇺', tuition: 'AUD 22,000 – 25,000', link: 'https://federation.edu.au' },
+  { name: 'University of Auckland', country: 'New Zealand', flag: '🇳🇿', tuition: 'NZD 40,000 – 52,000', link: 'https://www.auckland.ac.nz' },
+  { name: 'Massey University', country: 'New Zealand', flag: '🇳🇿', tuition: 'NZD 34,000 – 42,000', link: 'https://www.massey.ac.nz' },
+  { name: 'Seoul National University', country: 'South Korea', flag: '🇰🇷', tuition: 'KRW 6M – 10M', link: 'https://en.snu.ac.kr' },
+  { name: 'KAIST', country: 'South Korea', flag: '🇰🇷', tuition: 'KRW 16M – 20M', link: 'https://www.kaist.ac.kr/en/' },
+  { name: 'Yonsei University', country: 'South Korea', flag: '🇰🇷', tuition: 'KRW 9M – 14M', link: 'https://www.yonsei.ac.kr/en_sc/' },
+  { name: 'University of Toronto', country: 'Canada', flag: '🇨🇦', tuition: 'CAD 32K – 60K', link: 'https://www.utoronto.ca' },
+  { name: 'University of British Columbia', country: 'Canada', flag: '🇨🇦', tuition: 'CAD 30K – 55K', link: 'https://www.ubc.ca' },
+  { name: 'Imperial College London', country: 'United Kingdom', flag: '🇬🇧', tuition: 'GBP 28K – 38K', link: 'https://www.imperial.ac.uk' },
+  { name: "King's College London", country: 'United Kingdom', flag: '🇬🇧', tuition: 'GBP 22K – 30K', link: 'https://www.kcl.ac.uk' },
+  { name: 'Universiti Malaya', country: 'Malaysia', flag: '🇲🇾', tuition: 'MYR 20,000 – 40,000', link: 'https://www.um.edu.my' },
+  { name: 'Monash University Malaysia', country: 'Malaysia', flag: '🇲🇾', tuition: 'MYR 45,000 – 60,000', link: 'https://www.monash.edu.my' },
+  { name: 'University of California Berkeley', country: 'United States', flag: '🇺🇸', tuition: 'USD 44K', link: 'https://www.berkeley.edu' },
+  { name: 'University of Malta', country: 'Malta', flag: '🇲🇹', tuition: 'EUR 8K – 15K', link: 'https://www.um.edu.mt' },
+]
+
 export const australiaUniversitiesForPage = [
   { name: 'University of Melbourne', country: 'Australia', flag: '🇦🇺', rank: 33, type: 'Research Intensive', courses: 250, tuition: 'AUD 40,000 – 60,000', founded: 1853, link: 'https://www.unimelb.edu.au' },
   { name: 'University of Sydney', country: 'Australia', flag: '🇦🇺', rank: 19, type: 'Research Intensive', courses: 280, tuition: 'AUD 40,000 – 60,000', founded: 1850, link: 'https://www.sydney.edu.au' },

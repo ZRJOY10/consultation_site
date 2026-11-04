@@ -6,27 +6,27 @@
    CSS CUSTOM PROPERTIES  — Light (copper) is DEFAULT / Dark (copper)
    ══════════════════════════════════════════════════════════ */
 :root {
-  --color-bg:           #f6efe8;
-  --color-bg-alt:       #efe3d6;
-  --color-bg-card:      rgba(184, 115, 51, 0.12);
-  --color-bg-card-hover:rgba(184, 115, 51, 0.18);
-  --color-text:         #1a0f08;
-  --color-text-secondary:#5a4a42;
-  --color-text-muted:   #8b7a70;
+  --color-bg:           #fffaf5;
+  --color-bg-alt:       #fbf3ea;
+  --color-bg-card:      rgba(184, 115, 51, 0.06);
+  --color-bg-card-hover:rgba(184, 115, 51, 0.10);
+  --color-text:         #23160d;
+  --color-text-secondary:#4f3d31;
+  --color-text-muted:   #6f5a4b;
   --color-accent:       #b87333;
   --color-accent-hover: #9a5f29;
   --color-accent-light: #e8d4b8;
   --color-accent-rgb:   184, 115, 51;
-  --color-border:       rgba(184, 115, 51, 0.18);
-  --color-border-light: rgba(184, 115, 51, 0.10);
-  --color-glass:        rgba(246, 239, 232, 0.88);
-  --color-glass-border: rgba(184, 115, 51, 0.18);
-  --color-heading:      #1a0f08;
+  --color-border:       rgba(184, 115, 51, 0.22);
+  --color-border-light: rgba(184, 115, 51, 0.12);
+  --color-glass:        rgba(255, 255, 255, 0.94);
+  --color-glass-border: rgba(184, 115, 51, 0.16);
+  --color-heading:      #23160d;
   --color-gradient-from: #b87333;
   --color-gradient-to:   #d4a574;
   --color-scrollbar:    #c68642;
   --color-scrollbar-hover:#b87333;
-  --shadow-card:        0 4px 24px rgba(184, 115, 51, 0.12);
+  --shadow-card:        0 4px 20px rgba(90, 53, 22, 0.07);
 }
 
 .dark {
@@ -131,12 +131,10 @@ body.has-enroll-bar {
 }
 
 @layer base {
-  /* Site-wide 20% downscale. Tailwind sizes type, spacing, widths and heights
-     in rem, so shrinking the root font size scales all of them together.
-     Breakpoints stay in px, so the layout still switches at the same viewport
-     widths and nothing reflows differently. */
+  /* Browser-default root size (16px). The site previously shrank everything to
+     80%, which made body text too small to read comfortably. */
   html {
-    font-size: 80%;
+    font-size: 100%;
   }
 
   * {
@@ -224,12 +222,12 @@ body.has-enroll-bar {
   }
 
   .section-title {
-    @apply text-4xl md:text-5xl font-bold font-poppins;
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold font-poppins;
     color: var(--color-heading);
   }
 
   .section-subtitle {
-    @apply text-lg max-w-2xl mx-auto;
+    @apply text-base sm:text-lg max-w-2xl mx-auto leading-relaxed;
     color: var(--color-text-secondary);
   }
 
@@ -312,7 +310,7 @@ body.has-enroll-bar {
   }
 
   .bg-light-gradient {
-    background: linear-gradient(135deg, #f6efe8 0%, #efe3d6 50%, #f6efe8 100%);
+    background: linear-gradient(180deg, #fffaf5 0%, #fdf5ec 50%, #fffaf5 100%);
   }
 
   .animate-on-scroll {
@@ -446,14 +444,14 @@ html:not(.dark) .glass-card [class*='text-slate-'],
 html:not(.dark) .glass-card-hover [class*='text-slate-'],
 html:not(.dark) .glass-card[class*='text-slate-'],
 html:not(.dark) .glass-card-hover[class*='text-slate-'] {
-  color: #6d513e !important;
+  color: #5b4636 !important;
 }
 
 html:not(.dark) .glass-card [class*='bg-white/'],
 html:not(.dark) .glass-card-hover [class*='bg-white/'],
 html:not(.dark) .glass-card[class*='bg-white/'],
 html:not(.dark) .glass-card-hover[class*='bg-white/'] {
-  background-color: rgba(184, 115, 51, 0.14) !important;
+  background-color: rgba(184, 115, 51, 0.08) !important;
 }
 
 html:not(.dark) .glass-card [class*='border-white/'],
@@ -466,16 +464,10 @@ html:not(.dark) .glass-card-hover[class*='border-white/'] {
 /* ---------------------------------------------------------------------------
    Page container width
    ---------------------------------------------------------------------------
-   Tailwind's max-w-7xl is 80rem, so the 80% root font size above was shrinking
-   the page container from 1280px to 1024px and leaving wide empty gutters on
-   desktop. Pin it in px so the layout width is independent of the type scale:
-   text and spacing stay 20% smaller, the content column does not shrink.
-
-   Inner blocks (max-w-2xl/3xl/4xl) are deliberately left in rem — a text column
-   should get narrower as the type gets smaller to keep the line length readable.
+   Pinned in px so the main content column is independent of the type scale.
 --------------------------------------------------------------------------- */
 @layer utilities {
   .max-w-7xl {
-    max-width: 1440px;
+    max-width: 1280px;
   }
 }

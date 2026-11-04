@@ -25,7 +25,7 @@ const services = [
   {
     icon: FiFileText,
     title: 'Visa Processing',
-    description: 'End-to-end visa application management with a 98% success rate. We handle all documentation, provide mock interviews and stay with you until your visa is in hand.',
+    description: 'End-to-end visa application support. We prepare and check every document, run mock interviews and stay with you until your visa decision.',
     color: 'from-copper-600 to-copper-400',
     includes: [
       'Complete documentation checklist',
@@ -85,7 +85,7 @@ const services = [
   {
     icon: FiBook,
     title: 'PTE / IELTS Training',
-    description: 'Dedicated English proficiency test preparation with experienced instructors and guaranteed score improvement programs.',
+    description: 'Dedicated English test preparation with experienced instructors, regular mock tests and personal feedback.',
     color: 'from-copper-600 to-copper-400',
     includes: [
       'Diagnostic test assessment',
@@ -93,7 +93,7 @@ const services = [
       '40+ hours of instruction',
       'Practice test materials',
       'Weekly mock tests',
-      'Score guarantee program',
+      'Personal feedback on writing & speaking',
     ],
     process: ['Diagnostic Test', 'Study Plan', 'Training', 'Exam Day'],
   },
@@ -104,7 +104,7 @@ export default function Services() {
     <div className="pt-20">
       {/* Hero */}
       <section aria-label="Services page hero" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-copper-900/10 to-copper-900/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
           <SectionBadge variant="solid" size="lg" className="mb-4">Our Services</SectionBadge>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-poppins leading-tight mb-6">

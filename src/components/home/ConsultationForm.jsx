@@ -1,16 +1,18 @@
-import { FiCheckCircle } from 'react-icons/fi'
+import { FiCheckCircle, FiMail } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa6'
 import AnimatedSection from '../AnimatedSection'
 import SectionBadge from '../SectionBadge'
 import { useTheme } from '../../context/ThemeContext'
 import ContactForm from '../forms/ContactForm'
+import { contact } from '../../data/contact'
 
 export default function ConsultationForm() {
   const { isDark } = useTheme()
 
   return (
-    <section aria-label="Free consultation form" className="py-28 relative overflow-hidden">
+    <section aria-label="Free consultation form" className="py-16 md:py-20 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-copper-950/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-copper-500/5 to-transparent pointer-events-none" />
       <div className="absolute inset-0 bg-hero-pattern opacity-20 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-copper-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -22,7 +24,7 @@ export default function ConsultationForm() {
             <h2 className="section-title mb-6">
               Start Your <span className="gradient-text">Journey</span> Today
             </h2>
-            <p className={`text-lg leading-relaxed mb-8 ${isDark ? 'text-slate-400' : 'text-copper-700/70'}`}>
+            <p className={`text-lg leading-relaxed mb-8 ${isDark ? 'text-slate-400' : 'text-copper-900/80'}`}>
               Book a FREE consultation with our expert counsellors. Get personalized advice on courses, universities, 
               scholarships and visa processes. No obligation, just expert guidance.
             </p>
@@ -30,28 +32,29 @@ export default function ConsultationForm() {
             {/* Benefits */}
             <div className="space-y-4 mb-8">
               {[
-                '30-minute free consultation with a certified counsellor',
-                'Personalized study plan based on your goals',
-                'University shortlist and scholarship opportunities',
-                'Visa requirements and eligibility assessment',
-                'No hidden fees, no obligations',
+                'Free consultation with an experienced counsellor',
+                'University shortlist and scholarship options for your profile',
+                'Clear visa requirements and next steps',
               ].map((benefit) => (
                 <div key={benefit} className="flex items-center gap-3">
                   <div className="w-5 h-5 rounded-full bg-copper-500/20 border border-copper-500/30 flex items-center justify-center flex-shrink-0">
                     <FiCheckCircle className="w-3 h-3 text-copper-400" />
                   </div>
-                  <span className={`text-sm ${isDark ? 'text-slate-400' : 'text-copper-700/70'}`}>{benefit}</span>
+                  <span className={`text-base ${isDark ? 'text-slate-300' : 'text-copper-900/80'}`}>{benefit}</span>
                 </div>
               ))}
             </div>
 
-            {/* Trust badges */}
-            <div className="flex flex-wrap gap-3">
-              {['⭐ 4.9/5 Rating', '🎖️ MARA Registered', '🏆 Award Winning', '✅ 98% Visa Success'].map(badge => (
-                <span key={badge} className={`px-3 py-1.5 glass-card text-xs font-medium ${isDark ? 'text-slate-400' : 'text-copper-700/70'}`}>
-                  {badge}
-                </span>
-              ))}
+            {/* Direct contact */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href={contact.bdWhatsappLink} target="_blank" rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold transition-colors">
+                <FaWhatsapp className="w-5 h-5" /> WhatsApp Us
+              </a>
+              <a href={`mailto:${contact.bdEmail}`}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl glass-card font-semibold text-copper-800 dark:text-copper-200">
+                <FiMail className="w-5 h-5" /> {contact.bdEmail}
+              </a>
             </div>
           </AnimatedSection>
 

@@ -1,18 +1,20 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FiPhone, FiMail, FiMapPin, FiFacebook, FiInstagram, FiLinkedin, FiYoutube, FiTwitter } from 'react-icons/fi'
+import { FiPhone, FiMail, FiMapPin, FiFacebook, FiInstagram, FiLinkedin, FiYoutube } from 'react-icons/fi'
+import { FaXTwitter } from 'react-icons/fa6'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { useTheme } from '../context/ThemeContext'
 import { offices } from '../data/addresses'
+import { contact } from '../data/contact'
 import mainLogo from '../assets/images/logo.webp'
 
 const footerLinks = {
   company: [
     { label: 'About Us', path: '/about' },
-    { label: 'Our Team', path: '/about' },
-    { label: 'Testimonials', path: '/student-success' },
+    { label: 'Our Consultants', path: '/about#team' },
+    { label: 'Universities', path: '/universities' },
     { label: 'Blog', path: '/blog' },
-    { label: 'Careers', path: '/contact' },
+    { label: 'Contact', path: '/contact' },
   ],
   services: [
     { label: 'Study Abroad Counselling', path: '/services' },
@@ -23,22 +25,22 @@ const footerLinks = {
   ],
   destinations: [
     { label: 'Australia', path: '/destinations/australia' },
+    { label: 'New Zealand', path: '/destinations/new-zealand' },
+    { label: 'South Korea', path: '/destinations/south-korea' },
     { label: 'Canada', path: '/destinations/canada' },
     { label: 'United Kingdom', path: '/destinations/uk' },
     { label: 'United States', path: '/destinations/usa' },
-    { label: 'New Zealand', path: '/destinations/new-zealand' },
-    { label: 'Malta', path: '/destinations/malta' },
-    { label: 'South Korea', path: '/destinations/south-korea' },
     { label: 'Malaysia', path: '/destinations/malaysia' },
+    { label: 'Malta', path: '/destinations/malta' },
   ],
 }
 
 const socials = [
   { icon: FiFacebook, href: 'https://www.facebook.com/share/1HyZANYn9a/?mibextid=wwXIfr', label: 'Facebook' },
   { icon: FiInstagram, href: 'https://www.instagram.com/globaltalenteducationau/', label: 'Instagram' },
-  { icon: FiLinkedin, href: 'https://www.linkedin.com/company/global-talent', label: 'LinkedIn' },
+  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/dr-kazi-saiful-islam-b695311b1/', label: 'LinkedIn' },
   { icon: FiYoutube, href: 'https://www.youtube.com/@Globaltalenteducation', label: 'YouTube' },
-  { icon: FiTwitter, href: 'https://twitter.com/GlobalTalent', label: 'Twitter' },
+  { icon: FaXTwitter, href: 'https://x.com/GlobalTalentEdu', label: 'X (Twitter)' },
 ]
 
 export default function Footer() {
@@ -48,7 +50,7 @@ export default function Footer() {
     <footer className={`relative overflow-hidden border-t transition-colors duration-300 ${
       isDark
         ? 'bg-copper-950 border-copper-600/20'
-        : 'bg-copper-100/70 border-copper-300/40'
+        : 'bg-copper-50 border-copper-200/60'
     }`}>
       {/* Glow */}
       <div className={`absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none ${
@@ -80,8 +82,8 @@ export default function Footer() {
                 />
               </div>
             </Link>
-            <p className={`text-sm leading-relaxed mb-6 max-w-xs ${isDark ? 'text-slate-500' : 'text-copper-700/60'}`}>
-              Your trusted partner for study abroad, visa processing, and scholarship guidance. Helping students achieve their global education dreams since 2010.
+            <p className={`text-sm leading-relaxed mb-6 max-w-xs ${isDark ? 'text-slate-400' : 'text-copper-900/75'}`}>
+              Your trusted partner for study abroad, visa processing, and scholarship guidance. Guiding students from Bangladesh and beyond to universities in Australia, New Zealand, South Korea, the UK, Canada, USA and more.
             </p>
             {/* Socials */}
             <div className="flex items-center gap-3">
@@ -89,6 +91,8 @@ export default function Footer() {
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noreferrer"
                   aria-label={label}
                   className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-all duration-200 ${
                     isDark
@@ -116,7 +120,7 @@ export default function Footer() {
                     <Link
                       to={path}
                       className={`text-sm hover:translate-x-1 inline-block transition-all duration-200 ${
-                        isDark ? 'text-slate-500 hover:text-slate-300' : 'text-copper-600/60 hover:text-copper-800'
+                        isDark ? 'text-slate-500 hover:text-slate-300' : 'text-copper-900/75 hover:text-copper-800'
                       }`}
                     >
                       {label}
@@ -133,10 +137,10 @@ export default function Footer() {
           isDark ? 'border-white/[0.04]' : 'border-copper-200/30'
         }`}>
           {[
-            { icon: FaWhatsapp, label: 'WhatsApp Us', value: '+61 414 248 167', href: 'https://wa.me/61414248167' },
-            { icon: FiMail, label: 'Email Us', value: 'info@globaltalentedu.au', href: 'mailto:info@globaltalentedu.au' },
-            { icon: FiPhone, label: 'Call Australia', value: '+61 414 248 167', href: 'tel:+61414248167' },
-            { icon: FiPhone, label: 'Call Bangladesh', value: '+880 1348 095204', href: 'tel:+8801348095204' },
+            { icon: FaWhatsapp, label: 'WhatsApp (Bangladesh)', value: contact.bdPhone, href: contact.bdWhatsappLink },
+            { icon: FiMail, label: 'Email Us', value: contact.bdEmail, href: `mailto:${contact.bdEmail}` },
+            { icon: FiPhone, label: 'Call Bangladesh', value: contact.bdPhone, href: contact.bdTelLink },
+            { icon: FiPhone, label: 'Call Australia', value: contact.auPhone, href: contact.auTelLink },
           ].map(({ icon: Icon, label, value, href }) => (
             <a key={label} href={href} className="flex items-center gap-3 group">
               <div className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors ${
@@ -147,9 +151,9 @@ export default function Footer() {
                 <Icon className="w-4 h-4" />
               </div>
               <div>
-                <p className={`text-xs ${isDark ? 'text-slate-600' : 'text-copper-500/60'}`}>{label}</p>
+                <p className={`text-xs ${isDark ? 'text-slate-600' : 'text-copper-700'}`}>{label}</p>
                 <p className={`text-sm transition-colors ${
-                  isDark ? 'text-slate-400 group-hover:text-white' : 'text-copper-700/70 group-hover:text-copper-900'
+                  isDark ? 'text-slate-400 group-hover:text-white' : 'text-copper-900/85 group-hover:text-copper-900'
                 }`}>{value}</p>
               </div>
             </a>
@@ -163,7 +167,7 @@ export default function Footer() {
           }`}>Our Uber Offices</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {offices.map(({ city, country, address, phone }) => (
-              <div key={city} className={`text-xs ${isDark ? 'text-slate-500' : 'text-copper-600/60'}`}>
+              <div key={city} className={`text-xs ${isDark ? 'text-slate-400' : 'text-copper-900/75'}`}>
                 <p className={`font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-copper-700'}`}>{city}, {country}</p>
                 <p className="mb-2 leading-relaxed">{address}</p>
                 <a href={`tel:${phone.replace(/\s/g, '')}`} className={`${isDark ? 'text-copper-400 hover:text-copper-300' : 'text-copper-600 hover:text-copper-800'} transition-colors`}>
@@ -176,10 +180,10 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className={`text-xs ${isDark ? 'text-slate-600' : 'text-copper-500/50'}`}>
+          <p className={`text-xs ${isDark ? 'text-slate-600' : 'text-copper-800/70'}`}>
             © {new Date().getFullYear()} Global Talent Education. All rights reserved.
           </p>
-          <div className={`flex items-center gap-6 text-xs ${isDark ? 'text-slate-600' : 'text-copper-500/50'}`}>
+          <div className={`flex items-center gap-6 text-xs ${isDark ? 'text-slate-600' : 'text-copper-800/70'}`}>
             <Link to="/privacy-policy" className={`transition-colors ${isDark ? 'hover:text-slate-400' : 'hover:text-copper-700'}`}>Privacy Policy</Link>
             <Link to="/terms-of-service" className={`transition-colors ${isDark ? 'hover:text-slate-400' : 'hover:text-copper-700'}`}>Terms of Service</Link>
             <Link to="/cookie-policy" className={`transition-colors ${isDark ? 'hover:text-slate-400' : 'hover:text-copper-700'}`}>Cookie Policy</Link>

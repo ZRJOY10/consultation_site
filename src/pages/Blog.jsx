@@ -27,7 +27,7 @@ export default function Blog() {
     <div className="pt-20">
       {/* Hero */}
       <section aria-label="Blog page hero" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-copper-900/10 to-copper-900/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-copper-500/5 to-copper-500/10 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-poppins leading-tight mb-6 text-white">
             Latest Insights & News
@@ -51,7 +51,7 @@ export default function Blog() {
 
       <section aria-label="Blog articles listing" className="pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-bold text-white mb-6">Study Abroad Articles and Guides</h2>
+          <h2 className="text-2xl font-bold text-copper-900 dark:text-white mb-6">Study Abroad Articles and Guides</h2>
           {/* Category filter */}
           <div className="flex flex-wrap gap-2 mb-10">
             {categories.map(c => (

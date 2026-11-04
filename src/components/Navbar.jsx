@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiMenu, FiX, FiChevronDown, FiMail, FiSun, FiMoon, FiFacebook, FiInstagram, FiLinkedin, FiYoutube } from 'react-icons/fi'
-import { FaWhatsapp } from 'react-icons/fa6'
+import { FiMenu, FiX, FiChevronDown, FiMail, FiPhone, FiSun, FiMoon, FiFacebook, FiInstagram, FiLinkedin, FiYoutube } from 'react-icons/fi'
+import { FaWhatsapp, FaXTwitter } from 'react-icons/fa6'
 import { useTheme } from '../context/ThemeContext'
+import { contact } from '../data/contact'
 import mainLogo from '../assets/images/logo.webp'
 
 const navLinks = [
@@ -25,17 +26,16 @@ const navLinks = [
     label: 'Destinations', path: '/destinations',
     sub: [
       { label: '🇦🇺 Australia', path: '/destinations/australia' },
+      { label: '🇳🇿 New Zealand', path: '/destinations/new-zealand' },
+      { label: '🇰🇷 South Korea', path: '/destinations/south-korea' },
       { label: '🇨🇦 Canada', path: '/destinations/canada' },
       { label: '🇬🇧 United Kingdom', path: '/destinations/uk' },
       { label: '🇺🇸 United States', path: '/destinations/usa' },
-      { label: '🇳🇿 New Zealand', path: '/destinations/new-zealand' },
-      { label: '🇲🇹 Malta', path: '/destinations/malta' },
-      { label: '🇰🇷 South Korea', path: '/destinations/south-korea' },
       { label: '🇲🇾 Malaysia', path: '/destinations/malaysia' },
+      { label: '🇲🇹 Malta', path: '/destinations/malta' },
     ]
   },
   { label: 'Universities', path: '/universities' },
-  // { label: 'Success Stories', path: '/student-success' },
   { label: 'Blog', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ]
@@ -43,8 +43,9 @@ const navLinks = [
 const socialLinks = [
   { icon: FiFacebook, href: 'https://www.facebook.com/share/1HyZANYn9a/?mibextid=wwXIfr', label: 'Facebook' },
   { icon: FiInstagram, href: 'https://www.instagram.com/globaltalenteducationau/', label: 'Instagram' },
-  { icon: FiLinkedin, href: 'https://www.linkedin.com/company/global-talent', label: 'LinkedIn' },
+  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/dr-kazi-saiful-islam-b695311b1/', label: 'LinkedIn' },
   { icon: FiYoutube, href: 'https://www.youtube.com/@Globaltalenteducation', label: 'YouTube' },
+  { icon: FaXTwitter, href: 'https://x.com/GlobalTalentEdu', label: 'X (Twitter)' },
 ]
 
 export default function Navbar() {
@@ -72,14 +73,14 @@ export default function Navbar() {
     <>
       {/* Top bar */}
       <div className={`hidden lg:block border-b backdrop-blur-sm transition-colors duration-300 ${
-        isDark ? 'bg-copper-950/80 border-copper-600/20' : 'bg-copper-100/80 border-copper-300/30'
+        isDark ? 'bg-copper-950/80 border-copper-600/20' : 'bg-copper-50 border-copper-200/60'
       }`}>
         <div className={`max-w-7xl mx-auto px-6 py-2 flex justify-between items-center text-xs ${
-          isDark ? 'text-slate-500' : 'text-copper-700/60'
+          isDark ? 'text-slate-400' : 'text-copper-900/80'
         }`}>
           <div className="flex items-center gap-4 xl:gap-6">
             <a
-              href="https://wa.me/61414248167"
+              href={contact.bdWhatsappLink}
               target="_blank"
               rel="noreferrer"
               className={`flex items-center gap-1.5 transition-colors ${
@@ -87,12 +88,17 @@ export default function Navbar() {
               }`}
               aria-label="Chat on WhatsApp"
             >
-              <FaWhatsapp className="w-3.5 h-3.5" /> +61 414 248 167
+              <FaWhatsapp className="w-3.5 h-3.5" /> {contact.bdPhone}
             </a>
-            <a href="mailto:info@globaltalentedu.au" className={`flex items-center gap-1.5 transition-colors ${
+            <a href={`mailto:${contact.bdEmail}`} className={`flex items-center gap-1.5 transition-colors ${
               isDark ? 'hover:text-slate-300' : 'hover:text-copper-800'
             }`}>
-              <FiMail className="w-3 h-3" /> info@globaltalentedu.au
+              <FiMail className="w-3 h-3" /> {contact.bdEmail}
+            </a>
+            <a href={contact.auTelLink} className={`hidden xl:flex items-center gap-1.5 transition-colors ${
+              isDark ? 'hover:text-slate-300' : 'hover:text-copper-800'
+            }`}>
+              <FiPhone className="w-3 h-3" /> Australia: {contact.auPhone}
             </a>
           </div>
           <div className="flex items-center gap-4">
@@ -127,7 +133,7 @@ export default function Navbar() {
         scrolled
           ? isDark
             ? 'bg-copper-950/95 backdrop-blur-xl shadow-lg border-b border-copper-600/20'
-            : 'bg-copper-100/90 backdrop-blur-xl shadow-md border-b border-copper-300/30'
+            : 'bg-white/95 backdrop-blur-xl shadow-md border-b border-copper-200/50'
           : 'bg-transparent'
       }`}>
         <nav className="max-w-7xl mx-auto px-6 py-4">
@@ -159,7 +165,7 @@ export default function Navbar() {
                       className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                         isActive(link.path)
                           ? isDark ? 'text-white bg-white/10' : 'text-copper-900 bg-copper-600/10'
-                          : isDark ? 'text-white/70 hover:text-white hover:bg-white/5' : 'text-copper-800/70 hover:text-copper-900 hover:bg-copper-100/50'
+                          : isDark ? 'text-white/70 hover:text-white hover:bg-white/5' : 'text-copper-900/80 hover:text-copper-900 hover:bg-copper-100/60'
                       }`}
                       onMouseEnter={() => setActiveDropdown(link.label)}
                       onMouseLeave={() => setActiveDropdown(null)}
@@ -175,7 +181,7 @@ export default function Navbar() {
                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
                             transition={{ duration: 0.2 }}
                             className={`absolute top-full left-0 mt-2 w-56 backdrop-blur-xl rounded-xl shadow-lg overflow-hidden ${
-                              isDark ? 'bg-copper-900/95 border border-copper-600/30' : 'bg-copper-50/95 border border-copper-300/30'
+                              isDark ? 'bg-copper-900/95 border border-copper-600/30' : 'bg-white border border-copper-200/60'
                             }`}
                           >
                             {link.sub.map((sub) => (
@@ -185,7 +191,7 @@ export default function Navbar() {
                                 className={`flex items-center gap-2 px-4 py-3 text-sm transition-all duration-150 last:border-none ${
                                   isDark
                                     ? 'text-slate-400 hover:text-white hover:bg-white/[0.04] border-b border-white/[0.04]'
-                                    : 'text-copper-700/70 hover:text-copper-900 hover:bg-copper-50 border-b border-copper-100/50'
+                                    : 'text-copper-900/80 hover:text-copper-900 hover:bg-copper-50 border-b border-copper-100'
                                 }`}
                               >
                                 {sub.label}
@@ -201,7 +207,7 @@ export default function Navbar() {
                       className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                         isActive(link.path)
                           ? isDark ? 'text-white bg-white/10' : 'text-copper-900 bg-copper-600/10'
-                          : isDark ? 'text-white/70 hover:text-white hover:bg-white/5' : 'text-copper-800/70 hover:text-copper-900 hover:bg-copper-100/50'
+                          : isDark ? 'text-white/70 hover:text-white hover:bg-white/5' : 'text-copper-900/80 hover:text-copper-900 hover:bg-copper-100/60'
                       }`}
                     >
                       {link.label}
@@ -251,7 +257,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               className={`xl:hidden backdrop-blur-xl overflow-hidden ${
-                isDark ? 'bg-copper-950/98 border-t border-copper-600/20' : 'bg-copper-50/98 border-t border-copper-300/30'
+                isDark ? 'bg-copper-950/98 border-t border-copper-600/20' : 'bg-white border-t border-copper-200/60'
               }`}
             >
               <div className="px-6 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
@@ -267,7 +273,7 @@ export default function Navbar() {
                       className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                         isActive(link.path)
                           ? isDark ? 'text-white bg-copper-600/10 border border-copper-500/20' : 'text-copper-900 bg-copper-600/10 border border-copper-500/20'
-                          : isDark ? 'text-slate-400 hover:text-white hover:bg-white/[0.04]' : 'text-copper-700/70 hover:text-copper-900 hover:bg-copper-50'
+                          : isDark ? 'text-slate-400 hover:text-white hover:bg-white/[0.04]' : 'text-copper-900/80 hover:text-copper-900 hover:bg-copper-50'
                       }`}
                     >
                       {link.label}
@@ -280,8 +286,8 @@ export default function Navbar() {
                           <Link
                             key={sub.label}
                             to={sub.path}
-                            className={`block px-3 py-2 text-xs transition-colors ${
-                              isDark ? 'text-slate-500 hover:text-slate-300' : 'text-copper-600/50 hover:text-copper-800'
+                            className={`block px-3 py-2 text-sm transition-colors ${
+                              isDark ? 'text-slate-400 hover:text-slate-200' : 'text-copper-800/80 hover:text-copper-900'
                             }`}
                           >
                             {sub.label}

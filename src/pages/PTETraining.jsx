@@ -6,17 +6,17 @@ import ConsultationForm from '../components/home/ConsultationForm'
 import { Link } from 'react-router-dom'
 
 const features = [
-  { icon: FiStar, title: 'Expert Trainers', desc: 'Learn from certified trainers with 10+ years experience and proven score improvement records.' },
+  { icon: FiStar, title: 'Expert Trainers', desc: 'Learn from experienced trainers who focus on the skills that move your band score.' },
   { icon: FiClock, title: 'Flexible Schedule', desc: 'Morning, evening and weekend batches available. Online and offline options.' },
   { icon: FiBook, title: 'Study Materials', desc: 'Comprehensive study materials, mock tests, and practice exercises included.' },
-  { icon: FiAward, title: 'Score Guarantee', desc: 'Score improvement guarantee or free re-enrollment in our advanced program.' },
+  { icon: FiAward, title: 'Mock Tests & Feedback', desc: 'Full-length mock tests with personal feedback so you know exactly where to improve.' },
 ]
 
 const courses = [
-  // { name: 'PTE Academic', duration: '4 weeks', sessions: '20 sessions', price: 'AUD 599', target: '65+ score', popular: true, includes: ['20 practice tests', 'Study materials', 'Mock exam', 'Score prediction tool', '1-on-1 feedback'] },
-  { name: 'IELTS General', duration: '6 weeks', sessions: '24 sessions', price: 'AUD 499', target: '6.5+ band', includes: ['Grammar module', 'Writing workshops', 'Speaking practice', 'Reading strategies', 'Full mock tests'] },
-  { name: 'IELTS Academic', duration: '6 weeks', sessions: '24 sessions', price: 'AUD 549', target: '7.0+ band', includes: ['Academic writing', 'Complex reading', 'Listening strategies', 'Mock tests', 'Band score analysis'] },
-  { name: 'Crash Course', duration: '2 weeks', sessions: '10 sessions', price: 'AUD 349', target: 'Score boost', includes: ['Intensive practice', 'Key strategies', 'Mock exam', 'Quick reference guides'] },
+  // { name: 'PTE Academic', duration: '4 weeks', sessions: '20 sessions', target: '65+ score', popular: true, includes: ['20 practice tests', 'Study materials', 'Mock exam', 'Score prediction tool', '1-on-1 feedback'] },
+  { name: 'IELTS General', duration: '6 weeks', sessions: '24 sessions', target: '6.5+ band', includes: ['Grammar module', 'Writing workshops', 'Speaking practice', 'Reading strategies', 'Full mock tests'] },
+  { name: 'IELTS Academic', duration: '6 weeks', sessions: '24 sessions', target: '7.0+ band', includes: ['Academic writing', 'Complex reading', 'Listening strategies', 'Mock tests', 'Band score analysis'] },
+  { name: 'Crash Course', duration: '2 weeks', sessions: '10 sessions', target: 'Score boost', includes: ['Intensive practice', 'Key strategies', 'Mock exam', 'Quick reference guides'] },
 ]
 
 const scoreProgress = [
@@ -42,7 +42,7 @@ export default function PTETraining() {
               <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-poppins leading-tight mb-6">
                 PTE & IELTS <span className="gradient-text">Training</span>
               </motion.h1>
-              <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-copper-700/70 text-base sm:text-lg mb-8 leading-relaxed">
+              <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-copper-900/80 text-base sm:text-lg mb-8 leading-relaxed">
                 Score-boosting preparation courses designed to help you achieve your target score and secure admission to your dream university.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4">
@@ -53,14 +53,14 @@ export default function PTETraining() {
             {/* Stats */}
             <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { value: '100+', label: 'Students Trained' },
-                { value: '89%', label: 'Achieve Target Score' },
-                { value: '+2', label: 'Average Band Improvement' },
-                { value: '4.9/5', label: 'Student Rating' },
+                { value: '25', label: 'Live Zoom Classes' },
+                { value: 'Band 8', label: 'Mentor' },
+                { value: 'Full', label: 'Mock Tests' },
+                { value: 'Recorded', label: 'Every Class' },
               ].map(({ value, label }) => (
                 <div key={label} className="glass-card p-5 text-center">
                   <p className="text-3xl font-black gradient-text mb-1">{value}</p>
-                  <p className="text-sm text-slate-500">{label}</p>
+                  <p className="text-base text-slate-500">{label}</p>
                 </div>
               ))}
             </motion.div>
@@ -79,7 +79,7 @@ export default function PTETraining() {
                     <Icon className="w-5 h-5 text-copper-400" />
                   </div>
                   <h3 className="font-semibold text-copper-900 mb-2">{title}</h3>
-                  <p className="text-sm text-copper-700/70 leading-relaxed">{desc}</p>
+                  <p className="text-sm text-copper-900/80 leading-relaxed">{desc}</p>
                 </div>
               </AnimatedSection>
             ))}
@@ -92,10 +92,10 @@ export default function PTETraining() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <AnimatedSection className="text-center mb-12">
             <h2 className="text-3xl font-bold font-poppins mb-4">Choose Your <span className="gradient-text">Course</span></h2>
-            <p className="text-copper-700/70">Select the program that fits your goals and schedule</p>
+            <p className="text-copper-900/80">Select the program that fits your goals and schedule</p>
           </AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {courses.map(({ name, duration, sessions, price, target, popular, includes }, i) => (
+            {courses.map(({ name, duration, sessions, target, popular, includes }, i) => (
               <AnimatedSection key={name} delay={i * 0.1}>
                 <motion.div
                   whileHover={{ y: -6 }}
@@ -107,11 +107,10 @@ export default function PTETraining() {
                   )}
                   <h3 className="font-bold text-copper-900 mb-1">{name}</h3>
                   <p className="text-copper-400 text-sm mb-4">Target: {target}</p>
-                  <div className="text-3xl font-black gradient-text mb-1">{price}</div>
-                  <p className="text-xs text-copper-700/70 mb-4">{duration} • {sessions}</p>
+                  <p className="text-xs text-copper-900/80 mb-4">{duration} • {sessions}</p>
                   <ul className="space-y-1.5 mb-6">
                     {includes.map(item => (
-                      <li key={item} className="flex items-center gap-2 text-xs text-copper-700/70">
+                      <li key={item} className="flex items-center gap-2 text-xs text-copper-900/80">
                         <FiCheckCircle className="w-3.5 h-3.5 text-copper-400 flex-shrink-0" /> {item}
                       </li>
                     ))}

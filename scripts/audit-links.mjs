@@ -32,7 +32,6 @@ const knownStatic = new Set([
   '/destinations',
   '/universities',
   '/pte-training',
-  '/student-success',
   '/blog',
   '/contact',
   '/book-consultation',
