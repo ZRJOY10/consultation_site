@@ -8,7 +8,7 @@ export const consultants = [
     location: 'Savar, Dhaka, Bangladesh',
     phone: '+880 1348 095204',
     whatsapp: '8801348095204',
-    email: 'rislam@globaltalentedu.au',
+    email: 'info@globaltalentedu.au',
     photo: '/team/rafiqul.jpg',
   },
   {
