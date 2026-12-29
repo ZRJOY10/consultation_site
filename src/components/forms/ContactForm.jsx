@@ -11,6 +11,7 @@ const initialForm = {
   phone: '',
   subject: '',
   message: '',
+  website: '',
 }
 
 export default function ContactForm({
@@ -77,6 +78,17 @@ export default function ContactForm({
       <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-copper-900/75'} mb-6`}>{description}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Hidden from people; spam bots fill it in and their message is dropped. */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={form.website}
+          onChange={(e) => updateField('website', e.target.value)}
+          style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}
+        />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="relative">
             <FiUser className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 ${isDark ? 'text-slate-600' : 'text-copper-700/40'}`} />

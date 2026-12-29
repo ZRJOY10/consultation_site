@@ -1,52 +1,33 @@
-const ADMIN_EMAIL = 'sydney@globaltalentedu.au'
-const DEFAULT_ENDPOINT = `https://formsubmit.co/ajax/${ADMIN_EMAIL}`
+// The contact form posts to the IELTS platform's API, which emails the office
+// (reply goes to the visitor) and sends the visitor a confirmation.
+// The email wording is edited in the IELTS admin: Email templates → Website.
+const DEFAULT_API_URL = 'https://api.ielts.globaltalenteducation.org/api/v1'
 
 export async function sendContactEmails(formData) {
-  if (typeof window !== 'undefined' && window.location.protocol === 'file:') {
-    throw new Error('Please run the site via a web server (npm run dev or npm run preview), not by opening index.html directly.')
+  const apiUrl = (import.meta.env.VITE_CONTACT_API_URL || DEFAULT_API_URL).replace(/\/+$/, '')
+
+  let response
+  try {
+    response = await fetch(`${apiUrl}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone || '',
+        subject: formData.subject || '',
+        message: formData.message,
+        source: formData.source || 'Website Contact Form',
+        // Hidden from people; bots fill it in.
+        website: formData.website || '',
+      }),
+    })
+  } catch {
+    throw new Error('Unable to send right now. Please check your connection and try again.')
   }
 
-  const endpoint = import.meta.env.VITE_FORMSUBMIT_ENDPOINT || DEFAULT_ENDPOINT
-
-  const now = new Date().toLocaleString('en-AU', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  })
-
-  const acknowledgementText =
-    'Dear,\nWe Recieved your mail. Thanks for mailing us. Our one expert will contact with you soon.\n\nHere is the information we got from you\n\nBest Regards\nGlobal Talent Education Consultation'
-  const welcomeText = 'Welcome to Global Talent Education Consultation'
-
-  const payload = new URLSearchParams({
-    
-    acknowledgement: acknowledgementText,
-    name: formData.name,
-    email: formData.email,
-    phone: formData.phone || 'Not provided',
-    subject: formData.subject || 'Website Contact Form Submission',
-    message: formData.message,
-    welcome: welcomeText,
-    source: formData.source || 'Website Contact Form',
-    submitted_at: now,
-    _replyto: formData.email,
-    _cc: formData.email,
-    _subject: `Global Talent Welcomes You`,
-    _template: 'box',
-    _captcha: 'false',
-    _autoresponse: acknowledgementText,
-  })
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
-    },
-    body: payload.toString(),
-  })
-
-  const data = await response.json().catch(() => null)
-  if (!response.ok || data?.success === 'false') {
-    throw new Error(data?.message || 'Failed to send contact form via FormSubmit.')
+  if (!response.ok) {
+    const data = await response.json().catch(() => null)
+    throw new Error(data?.error?.message || 'Unable to send right now. Please try again in a moment.')
   }
 }
